@@ -1,0 +1,22 @@
+param[$tasksNamespace.'param'])) {
+                    continue; // <param> is no longer required
+                }
+                $subparams = $param[$tasksNamespace.'param'];
+                if (!is_array($subparams) || !isset($subparams[0])) {
+                    $subparams = array($subparams);
+                }
+                foreach ($subparams as $subparam) {
+                    if (!isset($subparam[$tasksNamespace.'name'])) {
+                        return array(PEAR_TASK_ERROR_INVALID, 'Post-install script "'.
+                            $fileXml['name'].'" parameter for '.
+                            $tasksNamespace.'paramgroup> id "'.
+                            $param[$tasksNamespace.'id'].'" must have '.
+                            'a '.$tasksNamespace.'name> tag', );
+                    }
+                    if (!preg_match(
+                        '/[a-zA-Z0-9]+/',
+                        $subparam[$tasksNamespace.'name']
+                    )) {
+                        return array(PEAR_TASK_ERROR_INVALID, 'Post-install script "'.
+                            $fileXml['name'].'" parameter "'.
+                

@@ -1,0 +1,2485 @@
+e,"percentComplete",void 0);class zs extends Ws{}const Ks=zs.compose({baseName:"progress",template:(t,e)=>Vn`
+    <template
+        role="progressbar"
+        aria-valuenow="${t=>t.value}"
+        aria-valuemin="${t=>t.min}"
+        aria-valuemax="${t=>t.max}"
+        class="${t=>t.paused?"paused":""}"
+    >
+        ${ja((t=>"number"==typeof t.value),Vn`
+                <div class="progress" part="progress" slot="determinate">
+                    <div
+                        class="determinate"
+                        part="determinate"
+                        style="width: ${t=>t.percentComplete}%"
+                    ></div>
+                </div>
+            `,Vn`
+                <div class="progress" part="progress" slot="indeterminate">
+                    <slot class="indeterminate" name="indeterminate">
+                        ${e.indeterminateIndicator1||""}
+                        ${e.indeterminateIndicator2||""}
+                    </slot>
+                </div>
+            `)}
+    </template>
+`,styles:(t,e)=>hn`
+    ${jn("flex")} :host {
+      align-items: center;
+      height: calc((${Xn.Han} * 3) * 1px);
+    }
+
+    .progress {
+      background-color: ${Xn.rU8};
+      border-radius: calc(${Xn._5n} * 1px);
+      width: 100%;
+      height: calc(${Xn.Han} * 1px);
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .determinate {
+      background-color: ${Xn.Avx};
+      border-radius: calc(${Xn._5n} * 1px);
+      height: calc((${Xn.Han} * 3) * 1px);
+      transition: all 0.2s ease-in-out;
+      display: flex;
+    }
+
+    .indeterminate {
+      height: calc((${Xn.Han} * 3) * 1px);
+      border-radius: calc(${Xn._5n} * 1px);
+      display: flex;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .indeterminate-indicator-1 {
+      position: absolute;
+      opacity: 0;
+      height: 100%;
+      background-color: ${Xn.Avx};
+      border-radius: calc(${Xn._5n} * 1px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+      width: 40%;
+      animation: indeterminate-1 2s infinite;
+    }
+
+    .indeterminate-indicator-2 {
+      position: absolute;
+      opacity: 0;
+      height: 100%;
+      background-color: ${Xn.Avx};
+      border-radius: calc(${Xn._5n} * 1px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+      width: 60%;
+      animation: indeterminate-2 2s infinite;
+    }
+
+    :host(.paused) .indeterminate-indicator-1,
+    :host(.paused) .indeterminate-indicator-2 {
+      animation: none;
+      background-color: ${Xn.Q5n};
+      width: 100%;
+      opacity: 1;
+    }
+
+    :host(.paused) .determinate {
+      background-color: ${Xn.Q5n};
+    }
+
+    @keyframes indeterminate-1 {
+      0% {
+        opacity: 1;
+        transform: translateX(-100%);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(300%);
+      }
+      70.01% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(300%);
+      }
+    }
+
+    @keyframes indeterminate-2 {
+      0% {
+        opacity: 0;
+        transform: translateX(-150%);
+      }
+      29.99% {
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+        transform: translateX(-150%);
+      }
+      100% {
+        transform: translateX(166.66%);
+        opacity: 1;
+      }
+    }
+  `.withBehaviors(zn(hn`
+        .indeterminate-indicator-1,
+        .indeterminate-indicator-2,
+        .determinate,
+        .progress {
+          background-color: ${Yn.ButtonText};
+        }
+        :host(.paused) .indeterminate-indicator-1,
+        :host(.paused) .indeterminate-indicator-2,
+        :host(.paused) .determinate {
+          background-color: ${Yn.GrayText};
+        }
+      `)),indeterminateIndicator1:'\n    <span class="indeterminate-indicator-1" part="indeterminate-indicator-1"></span>\n  ',indeterminateIndicator2:'\n    <span class="indeterminate-indicator-2" part="indeterminate-indicator-2"></span>\n  '}),js=class extends Ws{}.compose({baseName:"progress-ring",template:(t,e)=>Vn`
+    <template
+        role="progressbar"
+        aria-valuenow="${t=>t.value}"
+        aria-valuemin="${t=>t.min}"
+        aria-valuemax="${t=>t.max}"
+        class="${t=>t.paused?"paused":""}"
+    >
+        ${ja((t=>"number"==typeof t.value),Vn`
+                <svg
+                    class="progress"
+                    part="progress"
+                    viewBox="0 0 16 16"
+                    slot="determinate"
+                >
+                    <circle
+                        class="background"
+                        part="background"
+                        cx="8px"
+                        cy="8px"
+                        r="7px"
+                    ></circle>
+                    <circle
+                        class="determinate"
+                        part="determinate"
+                        style="stroke-dasharray: ${t=>44*t.percentComplete/100}px ${44}px"
+                        cx="8px"
+                        cy="8px"
+                        r="7px"
+                    ></circle>
+                </svg>
+            `,Vn`
+                <slot name="indeterminate" slot="indeterminate">
+                    ${e.indeterminateIndicator||""}
+                </slot>
+            `)}
+    </template>
+`,styles:(t,e)=>hn`
+    ${jn("flex")} :host {
+      align-items: center;
+      height: calc(${Uo} * 1px);
+      width: calc(${Uo} * 1px);
+    }
+
+    .progress {
+      height: 100%;
+      width: 100%;
+    }
+
+    .background {
+      fill: none;
+      stroke-width: 2px;
+    }
+
+    .determinate {
+      stroke: ${Xn.Avx};
+      fill: none;
+      stroke-width: 2px;
+      stroke-linecap: round;
+      transform-origin: 50% 50%;
+      transform: rotate(-90deg);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .indeterminate-indicator-1 {
+      stroke: ${Xn.Avx};
+      fill: none;
+      stroke-width: 2px;
+      stroke-linecap: round;
+      transform-origin: 50% 50%;
+      transform: rotate(-90deg);
+      transition: all 0.2s ease-in-out;
+      animation: spin-infinite 2s linear infinite;
+    }
+
+    :host(.paused) .indeterminate-indicator-1 {
+      animation: none;
+      stroke: ${Xn.Q5n};
+    }
+
+    :host(.paused) .determinate {
+      stroke: ${Xn.Q5n};
+    }
+
+    @keyframes spin-infinite {
+      0% {
+        stroke-dasharray: 0.01px 43.97px;
+        transform: rotate(0deg);
+      }
+      50% {
+        stroke-dasharray: 21.99px 21.99px;
+        transform: rotate(450deg);
+      }
+      100% {
+        stroke-dasharray: 0.01px 43.97px;
+        transform: rotate(1080deg);
+      }
+    }
+  `.withBehaviors(zn(hn`
+        .background {
+          stroke: ${Yn.Field};
+        }
+        .determinate,
+        .indeterminate-indicator-1 {
+          stroke: ${Yn.ButtonText};
+        }
+        :host(.paused) .determinate,
+        :host(.paused) .indeterminate-indicator-1 {
+          stroke: ${Yn.GrayText};
+        }
+      `)),indeterminateIndicator:'\n    <svg class="progress" part="progress" viewBox="0 0 16 16">\n        <circle\n            class="background"\n            part="background"\n            cx="8px"\n            cy="8px"\n            r="7px"\n        ></circle>\n        <circle\n            class="indeterminate-indicator-1"\n            part="indeterminate-indicator-1"\n            cx="8px"\n            cy="8px"\n            r="7px"\n        ></circle>\n    </svg>\n  '}),Ys=Va.compose({baseName:"divider",template:(t,e)=>Vn`
+    <template role="${t=>t.role}" aria-orientation="${t=>t.orientation}"></template>
+`,styles:(t,e)=>hn`
+    ${jn("block")} :host {
+      box-sizing: content-box;
+      height: 0;
+      border: none;
+      border-top: calc(${Xn.Han} * 1px) solid ${Xn.dtw};
+    }
+
+    :host([orientation="vertical"]) {
+      border: none;
+      height: 100%;
+      margin: 0 calc(${Xn._5n} * 1px);
+      border-left: calc(${Xn.Han} * 1px) solid ${Xn.dtw};
+  }
+  `});var qs=["input","select","textarea","a[href]","button","[tabindex]:not(slot)","audio[controls]","video[controls]",'[contenteditable]:not([contenteditable="false"])',"details>summary:first-of-type","details"].join(","),Xs="undefined"==typeof Element,Js=Xs?function(){}:Element.prototype.matches||Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector,Qs=!Xs&&Element.prototype.getRootNode?function(t){return t.getRootNode()}:function(t){return t.ownerDocument},tr=function(t){return"INPUT"===t.tagName},er=function(t){var e=t.getBoundingClientRect(),i=e.width,n=e.height;return 0===i&&0===n},ir=function(t,e){return!(function(t){return function(t){return tr(t)&&"radio"===t.type}(t)&&!function(t){if(!t.name)return!0;var e,i=t.form||Qs(t),n=function(t){return i.querySelectorAll('input[type="radio"][name="'+t+'"]')};if("undefined"!=typeof window&&void 0!==window.CSS&&"function"==typeof window.CSS.escape)e=n(window.CSS.escape(t.name));else try{e=n(t.name)}catch(t){return!1}var o=function(t,e){for(var i=0;i<t.length;i++)if(t[i].checked&&t[i].form===e)return t[i]}(e,t.form);return!o||o===t}(t)}(e)||function(t,e){return t.tabIndex<0&&(e||/^(AUDIO|VIDEO|DETAILS)$/.test(t.tagName)||t.isContentEditable)&&isNaN(parseInt(t.getAttribute("tabindex"),10))?0:t.tabIndex}(e)<0||!function(t,e){return!(e.disabled||function(t){return tr(t)&&"hidden"===t.type}(e)||function(t,e){var i=e.displayCheck,n=e.getShadowRoot;if("hidden"===getComputedStyle(t).visibility)return!0;var o=Js.call(t,"details>summary:first-of-type")?t.parentElement:t;if(Js.call(o,"details:not([open]) *"))return!0;var a=Qs(t).host,s=(null==a?void 0:a.ownerDocument.contains(a))||t.ownerDocument.contains(t);if(i&&"full"!==i){if("non-zero-area"===i)return er(t)}else{if("function"==typeof n){for(var r=t;t;){var l=t.parentElement,c=Qs(t);if(l&&!l.shadowRoot&&!0===n(l))return er(t);t=t.assignedSlot?t.assignedSlot:l||c===t.ownerDocument?l:c.host}t=r}if(s)return!t.getClientRects().length}return!1}(e,t)||function(t){return"DETAILS"===t.tagName&&Array.prototype.slice.apply(t.children).some((function(t){return"SUMMARY"===t.tagName}))}(e)||function(t){if(/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(t.tagName))for(var e=t.parentElement;e;){if("FIELDSET"===e.tagName&&e.disabled){for(var i=0;i<e.children.length;i++){var n=e.children.item(i);if("LEGEND"===n.tagName)return!!Js.call(e,"fieldset[disabled] *")||!n.contains(t)}return!0}e=e.parentElement}return!1}(e))}(t,e))},nr=function(t,e){if(e=e||{},!t)throw new Error("No node provided");return!1!==Js.call(t,qs)&&ir(e,t)};class or extends Ki{constructor(){super(...arguments),this.modal=!0,this.hidden=!1,this.trapFocus=!0,this.trapFocusChanged=()=>{this.$fastController.isConnected&&this.updateTrapFocus()},this.isTrappingFocus=!1,this.handleDocumentKeydown=t=>{if(!t.defaultPrevented&&!this.hidden)switch(t.key){case co:this.dismiss(),t.preventDefault();break;case go:this.handleTabKeyDown(t)}},this.handleDocumentFocus=t=>{!t.defaultPrevented&&this.shouldForceFocus(t.target)&&(this.focusFirstElement(),t.preventDefault())},this.handleTabKeyDown=t=>{if(!this.trapFocus||this.hidden)return;const e=this.getTabQueueBounds();return 0!==e.length?1===e.length?(e[0].focus(),void t.preventDefault()):void(t.shiftKey&&t.target===e[0]?(e[e.length-1].focus(),t.preventDefault()):t.shiftKey||t.target!==e[e.length-1]||(e[0].focus(),t.preventDefault())):void 0},this.getTabQueueBounds=()=>or.reduceTabbableItems([],this),this.focusFirstElement=()=>{const t=this.getTabQueueBounds();t.length>0?t[0].focus():this.dialog instanceof HTMLElement&&this.dialog.focus()},this.shouldForceFocus=t=>this.isTrappingFocus&&!this.contains(t),this.shouldTrapFocus=()=>this.trapFocus&&!this.hidden,this.updateTrapFocus=t=>{const e=void 0===t?this.shouldTrapFocus():t;e&&!this.isTrappingFocus?(this.isTrappingFocus=!0,document.addEventListener("focusin",this.handleDocumentFocus),fn.SO.queueUpdate((()=>{this.shouldForceFocus(document.activeElement)&&this.focusFirstElement()}))):!e&&this.isTrappingFocus&&(this.isTrappingFocus=!1,document.removeEventListener("focusin",this.handleDocumentFocus))}}dismiss(){this.$emit("dismiss"),this.$emit("cancel")}show(){this.hidden=!1}hide(){this.hidden=!0,this.$emit("close")}connectedCallback(){super.connectedCallback(),document.addEventListener("keydown",this.handleDocumentKeydown),this.notifier=ai.y$.getNotifier(this),this.notifier.subscribe(this,"hidden"),this.updateTrapFocus()}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.handleDocumentKeydown),this.updateTrapFocus(!1),this.notifier.unsubscribe(this,"hidden")}handleChange(t,e){"hidden"===e&&this.updateTrapFocus()}static reduceTabbableItems(t,e){return"-1"===e.getAttribute("tabindex")?t:nr(e)||or.isFocusableFastElement(e)&&or.hasTabbableShadow(e)?(t.push(e),t):e.childElementCount?t.concat(Array.from(e.children).reduce(or.reduceTabbableItems,[])):t}static isFocusableFastElement(t){var e,i;return!!(null===(i=null===(e=t.$fastController)||void 0===e?void 0:e.definition.shadowOptions)||void 0===i?void 0:i.delegatesFocus)}static hasTabbableShadow(t){var e,i;return Array.from(null!==(i=null===(e=t.shadowRoot)||void 0===e?void 0:e.querySelectorAll("*"))&&void 0!==i?i:[]).some((t=>nr(t)))}}(0,ni.gn)([(0,mn.Lj)({mode:"boolean"})],or.prototype,"modal",void 0),(0,ni.gn)([(0,mn.Lj)({mode:"boolean"})],or.prototype,"hidden",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"trap-focus",mode:"boolean"})],or.prototype,"trapFocus",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"aria-describedby"})],or.prototype,"ariaDescribedby",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"aria-labelledby"})],or.prototype,"ariaLabelledby",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"aria-label"})],or.prototype,"ariaLabel",void 0);const ar=or.compose({baseName:"dialog",template:(t,e)=>Vn`
+    <div class="positioning-region" part="positioning-region">
+        ${ja((t=>t.modal),Vn`
+                <div
+                    class="overlay"
+                    part="overlay"
+                    role="presentation"
+                    @click="${t=>t.dismiss()}"
+                ></div>
+            `)}
+        <div
+            role="dialog"
+            tabindex="-1"
+            class="control"
+            part="control"
+            aria-modal="${t=>t.modal}"
+            aria-describedby="${t=>t.ariaDescribedby}"
+            aria-labelledby="${t=>t.ariaLabelledby}"
+            aria-label="${t=>t.ariaLabel}"
+            ${yo("dialog")}
+        >
+            <slot></slot>
+        </div>
+    </div>
+`,styles:(t,e)=>hn`
+  :host([hidden]) {
+    display: none;
+  }
+
+  :host {
+    --dialog-height: 480px;
+    --dialog-width: 640px;
+    display: block;
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    touch-action: none;
+  }
+
+  .positioning-region {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow: auto;
+  }
+
+  .control {
+    box-shadow: ${wa};
+    margin-top: auto;
+    margin-bottom: auto;
+    border-radius: calc(${Xn.rSr} * 1px);
+    width: var(--dialog-width);
+    height: var(--dialog-height);
+    background: ${Xn.IfY};
+    z-index: 1;
+    border: calc(${Xn.Han} * 1px) solid transparent;
+  }
+`});class sr extends Ls{}class rr extends(sa(sr)){constructor(){super(...arguments),this.proxy=document.createElement("select")}}const lr="above";class cr extends rr{constructor(){super(...arguments),this.open=!1,this.forcedPosition=!1,this.listboxId=as("listbox-"),this.maxHeight=0}openChanged(t,e){if(this.collapsible){if(this.open)return this.ariaControls=this.listboxId,this.ariaExpanded="true",this.setPositioning(),this.focusAndScrollOptionIntoView(),this.indexWhenOpened=this.selectedIndex,void fn.SO.queueUpdate((()=>this.focus()));this.ariaControls="",this.ariaExpanded="false"}}get collapsible(){return!(this.multiple||"number"==typeof this.size)}get value(){return ai.y$.track(this,"value"),this._value}set value(t){var e,i,n,o,a,s,r;const l=`${this._value}`;if(null===(e=this._options)||void 0===e?void 0:e.length){const e=this._options.findIndex((e=>e.value===t)),l=null!==(n=null===(i=this._options[this.selectedIndex])||void 0===i?void 0:i.value)&&void 0!==n?n:null,c=null!==(a=null===(o=this._options[e])||void 0===o?void 0:o.value)&&void 0!==a?a:null;-1!==e&&l===c||(t="",this.selectedIndex=e),t=null!==(r=null===(s=this.firstSelectedOption)||void 0===s?void 0:s.value)&&void 0!==r?r:t}l!==t&&(this._value=t,super.valueChanged(l,t),ai.y$.notify(this,"value"),this.updateDisplayValue())}updateValue(t){var e,i;this.$fastController.isConnected&&(this.value=null!==(i=null===(e=this.firstSelectedOption)||void 0===e?void 0:e.value)&&void 0!==i?i:""),t&&(this.$emit("input"),this.$emit("change",this,{bubbles:!0,composed:void 0}))}selectedIndexChanged(t,e){super.selectedIndexChanged(t,e),this.updateValue()}positionChanged(t,e){this.positionAttribute=e,this.setPositioning()}setPositioning(){const t=this.getBoundingClientRect(),e=window.innerHeight-t.bottom;this.position=this.forcedPosition?this.positionAttribute:t.top>e?lr:"below",this.positionAttribute=this.forcedPosition?this.positionAttribute:this.position,this.maxHeight=this.position===lr?~~t.top:~~e}get displayValue(){var t,e;return ai.y$.track(this,"displayValue"),null!==(e=null===(t=this.firstSelectedOption)||void 0===t?void 0:t.text)&&void 0!==e?e:""}disabledChanged(t,e){super.disabledChanged&&super.disabledChanged(t,e),this.ariaDisabled=this.disabled?"true":"false"}formResetCallback(){this.setProxyOptions(),super.setDefaultSelectedOption(),-1===this.selectedIndex&&(this.selectedIndex=0)}clickHandler(t){if(!this.disabled){if(this.open){const e=t.target.closest("option,[role=option]");if(e&&e.disabled)return}return super.clickHandler(t),this.open=this.collapsible&&!this.open,this.open||this.indexWhenOpened===this.selectedIndex||this.updateValue(!0),!0}}focusoutHandler(t){var e;if(super.focusoutHandler(t),!this.open)return!0;const i=t.relatedTarget;this.isSameNode(i)?this.focus():(null===(e=this.options)||void 0===e?void 0:e.includes(i))||(this.open=!1,this.indexWhenOpened!==this.selectedIndex&&this.updateValue(!0))}handleChange(t,e){super.handleChange(t,e),"value"===e&&this.updateValue()}slottedOptionsChanged(t,e){this.options.forEach((t=>{ai.y$.getNotifier(t).unsubscribe(this,"value")})),super.slottedOptionsChanged(t,e),this.options.forEach((t=>{ai.y$.getNotifier(t).subscribe(this,"value")})),this.setProxyOptions(),this.updateValue()}mousedownHandler(t){var e;return t.offsetX>=0&&t.offsetX<=(null===(e=this.listbox)||void 0===e?void 0:e.scrollWidth)?super.mousedownHandler(t):this.collapsible}multipleChanged(t,e){super.multipleChanged(t,e),this.proxy&&(this.proxy.multiple=e)}selectedOptionsChanged(t,e){var i;super.selectedOptionsChanged(t,e),null===(i=this.options)||void 0===i||i.forEach(((t,e)=>{var i;const n=null===(i=this.proxy)||void 0===i?void 0:i.options.item(e);n&&(n.selected=t.selected)}))}setDefaultSelectedOption(){var t;const e=null!==(t=this.options)&&void 0!==t?t:Array.from(this.children).filter(Ms.slottedOptionFilter),i=null==e?void 0:e.findIndex((t=>t.hasAttribute("selected")||t.selected||t.value===this.value));this.selectedIndex=-1===i?0:i}setProxyOptions(){this.proxy instanceof HTMLSelectElement&&this.options&&(this.proxy.options.length=0,this.options.forEach((t=>{const e=t.proxy||(t instanceof HTMLOptionElement?t.cloneNode():null);e&&this.proxy.options.add(e)})))}keydownHandler(t){super.keydownHandler(t);const e=t.key||t.key.charCodeAt(0);switch(e){case po:t.preventDefault(),this.collapsible&&this.typeAheadExpired&&(this.open=!this.open);break;case uo:case ho:t.preventDefault();break;case lo:t.preventDefault(),this.open=!this.open;break;case co:this.collapsible&&this.open&&(t.preventDefault(),this.open=!1);break;case go:return this.collapsible&&this.open&&(t.preventDefault(),this.open=!1),!0}return this.open||this.indexWhenOpened===this.selectedIndex||(this.updateValue(!0),this.indexWhenOpened=this.selectedIndex),!(e===oo||e===ro)}connectedCallback(){super.connectedCallback(),this.forcedPosition=!!this.positionAttribute,this.addEventListener("contentchange",this.updateDisplayValue)}disconnectedCallback(){this.removeEventListener("contentchange",this.updateDisplayValue),super.disconnectedCallback()}sizeChanged(t,e){super.sizeChanged(t,e),this.proxy&&(this.proxy.size=e)}updateDisplayValue(){this.collapsible&&ai.y$.notify(this,"displayValue")}}(0,ni.gn)([(0,mn.Lj)({attribute:"open",mode:"boolean"})],cr.prototype,"open",void 0),(0,ni.gn)([ai.lk],cr.prototype,"collapsible",null),(0,ni.gn)([ai.LO],cr.prototype,"control",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"position"})],cr.prototype,"positionAttribute",void 0),(0,ni.gn)([ai.LO],cr.prototype,"position",void 0),(0,ni.gn)([ai.LO],cr.prototype,"maxHeight",void 0);class dr{}(0,ni.gn)([ai.LO],dr.prototype,"ariaControls",void 0),xo(dr,_s),xo(cr,vo,dr);const ur=".control",hr=":not([disabled]):not([open])",pr="[disabled]";class gr extends cr{appearanceChanged(t,e){t!==e&&(this.classList.add(e),this.classList.remove(t))}connectedCallback(){super.connectedCallback(),this.appearance||(this.appearance="outline"),this.listbox&&Xn.IfY.setValueFor(this.listbox,Xn.s55)}}rn([(0,mn.Lj)({mode:"fromView"})],gr.prototype,"appearance",void 0);const mr=gr.compose({baseName:"select",baseClass:cr,template:(t,e)=>Vn`
+    <template
+        class="${t=>[t.collapsible&&"collapsible",t.collapsible&&t.open&&"open",t.disabled&&"disabled",t.collapsible&&t.position].filter(Boolean).join(" ")}"
+        aria-activedescendant="${t=>t.ariaActiveDescendant}"
+        aria-controls="${t=>t.ariaControls}"
+        aria-disabled="${t=>t.ariaDisabled}"
+        aria-expanded="${t=>t.ariaExpanded}"
+        aria-haspopup="${t=>t.collapsible?"listbox":null}"
+        aria-multiselectable="${t=>t.ariaMultiSelectable}"
+        ?open="${t=>t.open}"
+        role="combobox"
+        tabindex="${t=>t.disabled?null:"0"}"
+        @click="${(t,e)=>t.clickHandler(e.event)}"
+        @focusin="${(t,e)=>t.focusinHandler(e.event)}"
+        @focusout="${(t,e)=>t.focusoutHandler(e.event)}"
+        @keydown="${(t,e)=>t.keydownHandler(e.event)}"
+        @mousedown="${(t,e)=>t.mousedownHandler(e.event)}"
+    >
+        ${ja((t=>t.collapsible),Vn`
+                <div
+                    class="control"
+                    part="control"
+                    ?disabled="${t=>t.disabled}"
+                    ${yo("control")}
+                >
+                    ${To(0,e)}
+                    <slot name="button-container">
+                        <div class="selected-value" part="selected-value">
+                            <slot name="selected-value">${t=>t.displayValue}</slot>
+                        </div>
+                        <div aria-hidden="true" class="indicator" part="indicator">
+                            <slot name="indicator">
+                                ${e.indicator||""}
+                            </slot>
+                        </div>
+                    </slot>
+                    ${bo(0,e)}
+                </div>
+            `)}
+        <div
+            class="listbox"
+            id="${t=>t.listboxId}"
+            part="listbox"
+            role="listbox"
+            ?disabled="${t=>t.disabled}"
+            ?hidden="${t=>!!t.collapsible&&!t.open}"
+            ${yo("listbox")}
+        >
+            <slot
+                ${Oo({filter:Ms.slottedOptionFilter,flatten:!0,property:"slottedOptions"})}
+            ></slot>
+        </div>
+    </template>
+`,styles:(t,e)=>hn`
+    ${jn("inline-flex")}
+    
+    :host {
+      border-radius: calc(${Xn.UWU} * 1px);
+      box-sizing: border-box;
+      color: ${Xn.CHi};
+      fill: currentcolor;
+      font-family: ${Xn.SVJ};
+      position: relative;
+      user-select: none;
+      min-width: 250px;
+      vertical-align: top;
+    }
+
+    .listbox {
+      box-shadow: ${Oa};
+      background: ${Xn.IfY};
+      border-radius: calc(${Xn.rSr} * 1px);
+      box-sizing: border-box;
+      display: inline-flex;
+      flex-direction: column;
+      left: 0;
+      max-height: calc(var(--max-height) - (${Uo} * 1px));
+      padding: calc((${Xn._5n} - ${Xn.Han} ) * 1px);
+      overflow-y: auto;
+      position: absolute;
+      width: 100%;
+      z-index: 1;
+      margin: 1px 0;
+      border: calc(${Xn.Han} * 1px) solid transparent;
+    }
+
+    .listbox[hidden] {
+      display: none;
+    }
+
+    .control {
+      border: calc(${Xn.Han} * 1px) solid transparent;
+      border-radius: calc(${Xn.UWU} * 1px);
+      height: calc(${Uo} * 1px);
+      align-items: center;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      ${ko}
+      min-height: 100%;
+      padding: 0 calc(${Xn._5n} * 2.25px);
+      width: 100%;
+    }
+
+    :host(:${Mo}) {
+      ${_o}
+    }
+
+    :host([disabled]) .control {
+      cursor: ${ha};
+      opacity: ${Xn.VFZ};
+      user-select: none;
+    }
+
+    :host([open][position='above']) .listbox {
+      bottom: calc((${Uo} + ${Xn._5n} * 2) * 1px);
+    }
+
+    :host([open][position='below']) .listbox {
+      top: calc((${Uo} + ${Xn._5n} * 2) * 1px);
+    }
+
+    .selected-value {
+      font-family: inherit;
+      flex: 1 1 auto;
+      text-align: start;
+    }
+
+    .indicator {
+      flex: 0 0 auto;
+      margin-inline-start: 1em;
+    }
+
+    slot[name='listbox'] {
+      display: none;
+      width: 100%;
+    }
+
+    :host([open]) slot[name='listbox'] {
+      display: flex;
+      position: absolute;
+    }
+
+    .start {
+      margin-inline-end: 11px;
+    }
+
+    .end {
+      margin-inline-start: 11px;
+    }
+
+    .start,
+    .end,
+    .indicator,
+    ::slotted(svg) {
+      display: flex;
+    }
+
+    ::slotted([role='option']) {
+      flex: 0 0 auto;
+    }
+  `.withBehaviors(Jo("outline",zo(0,0,hr,pr)),Jo("filled",Ts(0,0,ur,hr).withBehaviors(zn(xs(0,0,ur,hr)))),Jo("stealth",qo(0,0,hr,pr)),zn(hn`
+    :host([open]) .listbox {
+      background: ${Yn.ButtonFace};
+      border-color: ${Yn.CanvasText};
+    }
+  `)),indicator:'\n    <svg width="12" height="12" xmlns="http://www.w3.org/2000/svg">\n      <path d="M2.15 4.65c.2-.2.5-.2.7 0L6 7.79l3.15-3.14a.5.5 0 11.7.7l-3.5 3.5a.5.5 0 01-.7 0l-3.5-3.5a.5.5 0 010-.7z"/>\n    </svg>\n  '}),fr=Xa.compose({baseName:"anchored-region",template:(t,e)=>Vn`
+    <template class="${t=>t.initialLayoutComplete?"loaded":""}">
+        ${ja((t=>t.initialLayoutComplete),Vn`
+                <slot></slot>
+            `)}
+    </template>
+`,styles:(t,e)=>hn`
+  :host {
+    contain: layout;
+    display: block;
+  }
+`});class Cr extends Ki{constructor(){super(...arguments),this.anchor="",this.delay=300,this.autoUpdateMode="anchor",this.anchorElement=null,this.viewportElement=null,this.verticalPositioningMode="dynamic",this.horizontalPositioningMode="dynamic",this.horizontalInset="false",this.verticalInset="false",this.horizontalScaling="content",this.verticalScaling="content",this.verticalDefaultPosition=void 0,this.horizontalDefaultPosition=void 0,this.tooltipVisible=!1,this.currentDirection=Ha.ltr,this.showDelayTimer=null,this.hideDelayTimer=null,this.isAnchorHoveredFocused=!1,this.isRegionHovered=!1,this.handlePositionChange=t=>{this.classList.toggle("top","start"===this.region.verticalPosition),this.classList.toggle("bottom","end"===this.region.verticalPosition),this.classList.toggle("inset-top","insetStart"===this.region.verticalPosition),this.classList.toggle("inset-bottom","insetEnd"===this.region.verticalPosition),this.classList.toggle("center-vertical","center"===this.region.verticalPosition),this.classList.toggle("left","start"===this.region.horizontalPosition),this.classList.toggle("right","end"===this.region.horizontalPosition),this.classList.toggle("inset-left","insetStart"===this.region.horizontalPosition),this.classList.toggle("inset-right","insetEnd"===this.region.horizontalPosition),this.classList.toggle("center-horizontal","center"===this.region.horizontalPosition)},this.handleRegionMouseOver=t=>{this.isRegionHovered=!0},this.handleRegionMouseOut=t=>{this.isRegionHovered=!1,this.startHideDelayTimer()},this.handleAnchorMouseOver=t=>{this.tooltipVisible?this.isAnchorHoveredFocused=!0:this.startShowDelayTimer()},this.handleAnchorMouseOut=t=>{this.isAnchorHoveredFocused=!1,this.clearShowDelayTimer(),this.startHideDelayTimer()},this.handleAnchorFocusIn=t=>{this.startShowDelayTimer()},this.handleAnchorFocusOut=t=>{this.isAnchorHoveredFocused=!1,this.clearShowDelayTimer(),this.startHideDelayTimer()},this.startHideDelayTimer=()=>{this.clearHideDelayTimer(),this.tooltipVisible&&(this.hideDelayTimer=window.setTimeout((()=>{this.updateTooltipVisibility()}),60))},this.clearHideDelayTimer=()=>{null!==this.hideDelayTimer&&(clearTimeout(this.hideDelayTimer),this.hideDelayTimer=null)},this.startShowDelayTimer=()=>{this.isAnchorHoveredFocused||(this.delay>1?null===this.showDelayTimer&&(this.showDelayTimer=window.setTimeout((()=>{this.startHover()}),this.delay)):this.startHover())},this.startHover=()=>{this.isAnchorHoveredFocused=!0,this.updateTooltipVisibility()},this.clearShowDelayTimer=()=>{null!==this.showDelayTimer&&(clearTimeout(this.showDelayTimer),this.showDelayTimer=null)},this.getAnchor=()=>{const t=this.getRootNode();return t instanceof ShadowRoot?t.getElementById(this.anchor):document.getElementById(this.anchor)},this.handleDocumentKeydown=t=>{!t.defaultPrevented&&this.tooltipVisible&&t.key===co&&(this.isAnchorHoveredFocused=!1,this.updateTooltipVisibility(),this.$emit("dismiss"))},this.updateTooltipVisibility=()=>{if(!1===this.visible)this.hideTooltip();else{if(!0===this.visible)return void this.showTooltip();if(this.isAnchorHoveredFocused||this.isRegionHovered)return void this.showTooltip();this.hideTooltip()}},this.showTooltip=()=>{this.tooltipVisible||(this.currentDirection=Fa(this),this.tooltipVisible=!0,document.addEventListener("keydown",this.handleDocumentKeydown),fn.SO.queueUpdate(this.setRegionProps))},this.hideTooltip=()=>{this.tooltipVisible&&(this.clearHideDelayTimer(),null!==this.region&&void 0!==this.region&&(this.region.removeEventListener("positionchange",this.handlePositionChange),this.region.viewportElement=null,this.region.anchorElement=null,this.region.removeEventListener("mouseover",this.handleRegionMouseOver),this.region.removeEventListener("mouseout",this.handleRegionMouseOut)),document.removeEventListener("keydown",this.handleDocumentKeydown),this.tooltipVisible=!1)},this.setRegionProps=()=>{this.tooltipVisible&&(this.region.viewportElement=this.viewportElement,this.region.anchorElement=this.anchorElement,this.region.addEventListener("positionchange",this.handlePositionChange),this.region.addEventListener("mouseover",this.handleRegionMouseOver,{passive:!0}),this.region.addEventListener("mouseout",this.handleRegionMouseOut,{passive:!0}))}}visibleChanged(){this.$fastController.isConnected&&(this.updateTooltipVisibility(),this.updateLayout())}anchorChanged(){this.$fastController.isConnected&&(this.anchorElement=this.getAnchor())}positionChanged(){this.$fastController.isConnected&&this.updateLayout()}anchorElementChanged(t){if(this.$fastController.isConnected){if(null!=t&&(t.removeEventListener("mouseover",this.handleAnchorMouseOver),t.removeEventListener("mouseout",this.handleAnchorMouseOut),t.removeEventListener("focusin",this.handleAnchorFocusIn),t.removeEventListener("focusout",this.handleAnchorFocusOut)),null!==this.anchorElement&&void 0!==this.anchorElement){this.anchorElement.addEventListener("mouseover",this.handleAnchorMouseOver,{passive:!0}),this.anchorElement.addEventListener("mouseout",this.handleAnchorMouseOut,{passive:!0}),this.anchorElement.addEventListener("focusin",this.handleAnchorFocusIn,{passive:!0}),this.anchorElement.addEventListener("focusout",this.handleAnchorFocusOut,{passive:!0});const t=this.anchorElement.id;null!==this.anchorElement.parentElement&&this.anchorElement.parentElement.querySelectorAll(":hover").forEach((e=>{e.id===t&&this.startShowDelayTimer()}))}null!==this.region&&void 0!==this.region&&this.tooltipVisible&&(this.region.anchorElement=this.anchorElement),this.updateLayout()}}viewportElementChanged(){null!==this.region&&void 0!==this.region&&(this.region.viewportElement=this.viewportElement),this.updateLayout()}connectedCallback(){super.connectedCallback(),this.anchorElement=this.getAnchor(),this.updateTooltipVisibility()}disconnectedCallback(){this.hideTooltip(),this.clearShowDelayTimer(),this.clearHideDelayTimer(),super.disconnectedCallback()}updateLayout(){switch(this.verticalPositioningMode="locktodefault",this.horizontalPositioningMode="locktodefault",this.position){case"top":case"bottom":this.verticalDefaultPosition=this.position,this.horizontalDefaultPosition="center";break;case"right":case"left":case"start":case"end":this.verticalDefaultPosition="center",this.horizontalDefaultPosition=this.position;break;case"top-left":this.verticalDefaultPosition="top",this.horizontalDefaultPosition="left";break;case"top-right":this.verticalDefaultPosition="top",this.horizontalDefaultPosition="right";break;case"bottom-left":this.verticalDefaultPosition="bottom",this.horizontalDefaultPosition="left";break;case"bottom-right":this.verticalDefaultPosition="bottom",this.horizontalDefaultPosition="right";break;case"top-start":this.verticalDefaultPosition="top",this.horizontalDefaultPosition="start";break;case"top-end":this.verticalDefaultPosition="top",this.horizontalDefaultPosition="end";break;case"bottom-start":this.verticalDefaultPosition="bottom",this.horizontalDefaultPosition="start";break;case"bottom-end":this.verticalDefaultPosition="bottom",this.horizontalDefaultPosition="end";break;default:this.verticalPositioningMode="dynamic",this.horizontalPositioningMode="dynamic",this.verticalDefaultPosition=void 0,this.horizontalDefaultPosition="center"}}}(0,ni.gn)([(0,mn.Lj)({mode:"boolean"})],Cr.prototype,"visible",void 0),(0,ni.gn)([mn.Lj],Cr.prototype,"anchor",void 0),(0,ni.gn)([mn.Lj],Cr.prototype,"delay",void 0),(0,ni.gn)([mn.Lj],Cr.prototype,"position",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"auto-update-mode"})],Cr.prototype,"autoUpdateMode",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"horizontal-viewport-lock"})],Cr.prototype,"horizontalViewportLock",void 0),(0,ni.gn)([(0,mn.Lj)({attribute:"vertical-viewport-lock"})],Cr.prototype,"verticalViewportLock",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"anchorElement",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"viewportElement",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"verticalPositioningMode",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"horizontalPositioningMode",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"horizontalInset",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"verticalInset",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"horizontalScaling",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"verticalScaling",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"verticalDefaultPosition",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"horizontalDefaultPosition",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"tooltipVisible",void 0),(0,ni.gn)([ai.LO],Cr.prototype,"currentDirection",void 0);const Sr=class extends Cr{connectedCallback(){super.connectedCallback(),Xn.IfY.setValueFor(this,Xn.s55)}}.compose({baseName:"tooltip",baseClass:Cr,template:(t,e)=>Vn`
+        ${ja((t=>t.tooltipVisible),Vn`
+            <${t.tagFor(Xa)}
+                fixed-placement="true"
+                auto-update-mode="${t=>t.autoUpdateMode}"
+                vertical-positioning-mode="${t=>t.verticalPositioningMode}"
+                vertical-default-position="${t=>t.verticalDefaultPosition}"
+                vertical-inset="${t=>t.verticalInset}"
+                vertical-scaling="${t=>t.verticalScaling}"
+                horizontal-positioning-mode="${t=>t.horizontalPositioningMode}"
+                horizontal-default-position="${t=>t.horizontalDefaultPosition}"
+                horizontal-scaling="${t=>t.horizontalScaling}"
+                horizontal-inset="${t=>t.horizontalInset}"
+                vertical-viewport-lock="${t=>t.horizontalViewportLock}"
+                horizontal-viewport-lock="${t=>t.verticalViewportLock}"
+                dir="${t=>t.currentDirection}"
+                ${yo("region")}
+            >
+                <div class="tooltip" part="tooltip" role="tooltip">
+                    <slot></slot>
+                </div>
+            </${t.tagFor(Xa)}>
+        `)}
+    `,styles:(t,e)=>hn`
+    :host {
+      position: relative;
+      contain: layout;
+      overflow: visible;
+      height: 0;
+      width: 0;
+      z-index: 10000;
+    }
+
+    .tooltip {
+      box-sizing: border-box;
+      border-radius: calc(${Xn.UWU} * 1px);
+      border: calc(${Xn.Han} * 1px) solid ${Xn.Ja_};
+      background: ${Xn.IfY};
+      color: ${Xn.CHi};
+      padding: 4px 12px;
+      height: fit-content;
+      width: fit-content;
+      ${ko}
+      white-space: nowrap;
+      box-shadow: ${Ia};
+    }
+
+    ${t.tagFor(Xa)} {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: visible;
+      flex-direction: row;
+    }
+
+    ${t.tagFor(Xa)}.right,
+    ${t.tagFor(Xa)}.left {
+      flex-direction: column;
+    }
+
+    ${t.tagFor(Xa)}.top .tooltip::after,
+    ${t.tagFor(Xa)}.bottom .tooltip::after,
+    ${t.tagFor(Xa)}.left .tooltip::after,
+    ${t.tagFor(Xa)}.right .tooltip::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: ${Xn.IfY};
+      border-top: calc(${Xn.Han} * 1px) solid ${Xn.Ja_};
+      border-left: calc(${Xn.Han} * 1px) solid ${Xn.Ja_};
+      position: absolute;
+    }
+
+    ${t.tagFor(Xa)}.top .tooltip::after {
+      transform: translateX(-50%) rotate(225deg);
+      bottom: 5px;
+      left: 50%;
+    }
+
+    ${t.tagFor(Xa)}.top .tooltip {
+      margin-bottom: 12px;
+    }
+
+    ${t.tagFor(Xa)}.bottom .tooltip::after {
+      transform: translateX(-50%) rotate(45deg);
+      top: 5px;
+      left: 50%;
+    }
+
+    ${t.tagFor(Xa)}.bottom .tooltip {
+      margin-top: 12px;
+    }
+
+    ${t.tagFor(Xa)}.left .tooltip::after {
+      transform: translateY(-50%) rotate(135deg);
+      top: 50%;
+      right: 5px;
+    }
+
+    ${t.tagFor(Xa)}.left .tooltip {
+      margin-right: 12px;
+    }
+
+    ${t.tagFor(Xa)}.right .tooltip::after {
+      transform: translateY(-50%) rotate(-45deg);
+      top: 50%;
+      left: 5px;
+    }
+
+    ${t.tagFor(Xa)}.right .tooltip {
+      margin-left: 12px;
+    }
+  `.withBehaviors(zn(hn`
+        :host([disabled]) {
+          opacity: 1;
+        }
+        ${t.tagFor(Xa)}.top .tooltip::after,
+        ${t.tagFor(Xa)}.bottom .tooltip::after,
+        ${t.tagFor(Xa)}.left .tooltip::after,
+        ${t.tagFor(Xa)}.right .tooltip::after {
+          content: '';
+          width: unset;
+          height: unset;
+        }
+      `))});class yr extends HTMLElement{constructor(){super(),(0,s.Z)(this,"textContent",void 0),(0,s.Z)(this,"checked",void 0),(0,s.Z)(this,"shadow",void 0),(0,s.Z)(this,"switchLabelID","switchLabel"),(0,s.Z)(this,"checkboxBtnID","checkboxBtnID"),this.buildComponent()}connectedCallback(){this.initailState()}buildComponent(){const t=this.getySwitchButton(),e=this.getSwitchLabel(),i=this.getStylesSheet();this.shadow=this.attachShadow({mode:"open"}),this.shadow.appendChild(i),this.shadow.appendChild(e),this.shadow.appendChild(t),this.registerEvents()}getySwitchButton(){const t=document.createElement("label");t.className="switch";const e=document.createElement("input");e.type="checkbox",e.id=this.checkboxBtnID;const i=document.createElement("span");return i.className="slider round",t.appendChild(e),t.appendChild(i),t}getSwitchLabel(){const t=document.createElement("span");return t.id=this.switchLabelID,t}getStylesSheet(){const t=document.createElement("link");return t.setAttribute("rel","stylesheet"),t.setAttribute("href","data:text/css,"+this.getStyles()),t}getStyles(){return'\n          span {\n            cursor: pointer;\n          }\n\n          .switch {\n            position: relative;\n            display: inline-block;\n            width: 38px;\n            height: 18px;\n          }\n\n          .switch input {\n            opacity: 0;\n            width: 0;\n            height: 0;\n          }\n\n          .slider {\n            position: absolute;\n            cursor: pointer;\n            top: 0;\n            left: 0;\n            right: 0;\n            bottom: 0;\n            background: white;\n            -webkit-transition: .4s;\n            transition: .4s;\n          }\n\n          .slider:before {\n            position: absolute;\n            content: "";\n            height: 12px;\n            width: 12px;\n            left: 3px;\n            bottom: 2px;\n            background-color: black;\n            -webkit-transition: .4s;\n            transition: .4s;\n          }\n\n          .slider.round {\n            border-radius: 34px;\n            border: 0.5px solid black;\n          }\n\n          .slider.round:before {\n            border-radius: 50%;\n          }\n\n          input:checked + .slider:before {\n            -webkit-transform: translateX(19px);\n            -ms-transform: translateX(19px);\n            transform: translateX(19px);\n            background-color: white;\n          }\n\n          input:checked + .slider {\n            background-color: rgb(33,150,243);\n            border: 0.5px solid transparent;\n          }\n        '}registerEvents(){this.shadow.addEventListener("click",(()=>{const t=this.shadow.getElementById(this.checkboxBtnID);t&&(t.checked=!t.checked,this.checked=t.checked,this.dispatchEvent(new Event("change")))}))}initailState(){const t=this.shadow.getElementById(this.switchLabelID);t&&(t.textContent=this.textContent);const e=this.shadow.getElementById(this.checkboxBtnID);e&&(e.checked="true"===this.getAttribute("checked"))}}var vr={randomUUID:"undefined"!=typeof crypto&&crypto.randomUUID&&crypto.randomUUID.bind(crypto)};let br;const Tr=new Uint8Array(16);function xr(){if(!br&&(br="undefined"!=typeof crypto&&crypto.getRandomValues&&crypto.getRandomValues.bind(crypto),!br))throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");return br(Tr)}const Ar=[];for(let t=0;t<256;++t)Ar.push((t+256).toString(16).slice(1));var Er=function(t,e,i){if(vr.randomUUID&&!e&&!t)return vr.randomUUID();const n=(t=t||{}).random||(t.rng||xr)();if(n[6]=15&n[6]|64,n[8]=63&n[8]|128,e){i=i||0;for(let t=0;t<16;++t)e[i+t]=n[t];return e}return function(t,e=0){return Ar[t[e+0]]+Ar[t[e+1]]+Ar[t[e+2]]+Ar[t[e+3]]+"-"+Ar[t[e+4]]+Ar[t[e+5]]+"-"+Ar[t[e+6]]+Ar[t[e+7]]+"-"+Ar[t[e+8]]+Ar[t[e+9]]+"-"+Ar[t[e+10]]+Ar[t[e+11]]+Ar[t[e+12]]+Ar[t[e+13]]+Ar[t[e+14]]+Ar[t[e+15]]}(n)};class Pr extends W.Z{constructor(t,e,i,n,o=!1,a=!1,r=!1,l=!1,c=!1,d=!1,u=-1,h=-1,p=-1,g=-1,m=-1,f=-1,C=-1,S=-1,y=-1,v=-1,b=-1,T=-1,x=-1,A=-1,E=-1,P=-1,I=-1,D=-1,O=-1,k=-1,w=-1){super(),(0,s.Z)(this,"FlyoutId",void 0),(0,s.Z)(this,"TimelineId",void 0),(0,s.Z)(this,"Domain",void 0),(0,s.Z)(this,"FetchURL",void 0),(0,s.Z)(this,"openedWith",void 0),(0,s.Z)(this,"IsSupportedDomain",void 0),(0,s.Z)(this,"IsFallBack",void 0),(0,s.Z)(this,"IsPane",void 0),(0,s.Z)(this,"IsFirstRender",null),(0,s.Z)(this,"IsPDP",null),(0,s.Z)(this,"isRerank",null),(0,s.Z)(this,"StartOrNavTime",void 0),(0,s.Z)(this,"TimeDataLoaded",void 0),(0,s.Z)(this,"FlyoutFlyoutV2FetchLoaded",void 0),(0,s.Z)(this,"FlyoutDOMContentLoaded",void 0),(0,s.Z)(this,"FlyoutInitialDataReceived",void 0),(0,s.Z)(this,"FlyoutManifestFetchStart",void 0),(0,s.Z)(this,"FlyoutManifestFetchEnd",void 0),(0,s.Z)(this,"FlyoutHashFetchStart",void 0),(0,s.Z)(this,"FlyoutHashFetchEnd",void 0),(0,s.Z)(this,"FlyoutFastInitializeStart",void 0),(0,s.Z)(this,"FlyoutFastInitializeEnd",void 0),(0,s.Z)(this,"FlyoutNavigation",void 0),(0,s.Z)(this,"FlyoutLoadTimeDataUpdate",void 0),(0,s.Z)(this,"FlyoutInitializeStart",void 0),(0,s.Z)(this,"FlyoutRefreshStart",void 0),(0,s.Z)(this,"FlyoutRemoveRenderedModulesStart",void 0),(0,s.Z)(this,"FlyoutRemoveRenderedModulesEnd",void 0),(0,s.Z)(this,"FlyoutInitializeModuleDataStart",void 0),(0,s.Z)(this,"FlyoutInitializeModuleDataEnd",void 0),(0,s.Z)(this,"FlyoutRenderStart",void 0),(0,s.Z)(this,"FlyoutRenderEnd",void 0),this.TimelineId=t,this.Domain=e,this.FetchURL=i,this.openedWith=n,this.IsSupportedDomain=o,this.IsFallBack=a,this.IsPane=r,this.IsFirstRender=l,this.IsPDP=c,this.isRerank=d,this.StartOrNavTime=u,this.TimeDataLoaded=h,this.FlyoutFlyoutV2FetchLoaded=p,this.FlyoutDOMContentLoaded=g,this.FlyoutInitialDataReceived=m,this.FlyoutManifestFetchStart=f,this.FlyoutManifestFetchEnd=C,this.FlyoutHashFetchStart=S,this.FlyoutHashFetchEnd=y,this.FlyoutFastInitializeStart=v,this.FlyoutFastInitializeEnd=b,this.FlyoutNavigation=T,this.FlyoutLoadTimeDataUpdate=x,this.FlyoutInitializeStart=A,this.FlyoutRefreshStart=E,this.FlyoutRemoveRenderedModulesStart=P,this.FlyoutRemoveRenderedModulesEnd=I,this.FlyoutInitializeModuleDataStart=D,this.FlyoutInitializeModuleDataEnd=O,this.FlyoutRenderStart=k,this.FlyoutRenderEnd=w}}var Ir=Pr;let Dr=function(t){return t.FlyoutEdgeFlyoutV2FetchLoaded="FlyoutEdgeFlyoutV2FetchLoaded",t.FlyoutDOMContentLoaded="FlyoutDOMContentLoaded",t.FlyoutInitialDataReceived="FlyoutInitialDataReceived",t.FlyoutInitialize="FlyoutInitialize",t.FlyoutManifestFetchStart="FlyoutManifestFetchStart",t.FlyoutManifestFetchEnd="FlyoutManifestFetchEnd",t.FlyoutHashFetchStart="FlyoutHashFetchStart",t.FlyoutHashFetchEnd="FlyoutHashFetchEnd",t.FlyoutScriptsLoaded="FlyoutScriptsLoaded",t.FlyoutFastInitializeStart="FlyoutFastInitializeStart",t.FlyoutFastInitializeEnd="FlyoutFastInitializeEnd",t.FlyoutNavigation="FlyoutNavigationNavigation",t.FlyoutLoadTimeDataUpdate="LoadTimeDataUpdate",t.FlyoutInitializeStart="FlyoutInitializeStart",t.FlyoutRefreshStart="FlyoutRefreshStart",t.FlyoutRemoveRenderedModulesStart="FlyoutRemoveRenderedModulesStart",t.FlyoutRemoveRenderedModulesEnd="FlyoutRemoveRenderedModulesEnd",t.FlyoutRenderStart="FlyoutRenderStart",t.FlyoutRenderEnd="FlyoutRenderEnd",t.FlyoutInitializeModuleDataStart="FlyoutInitializeModuleDataStart",t.FlyoutInitializeModuleDataEnd="FlyoutInitializeModuleDataEnd",t}({});class Or{static setGlobalMark(t){Or.throttled()||performance.mark(t)}static throttled(){return!t.R.getServiceExperimentValue(m.H.loggingThrottle)}constructor(t,e=null,i=!1,n=!1){(0,s.Z)(this,"id",void 0),(0,s.Z)(this,"isPane",!1),(0,s.Z)(this,"fetchURL",void 0),(0,s.Z)(this,"openedWith",""),(0,s.Z)(this,"isSupportedDomain",!1),(0,s.Z)(this,"isFallback",!1),(0,s.Z)(this,"isPDP",!1),(0,s.Z)(this,"addedMarkers",new Set),(0,s.Z)(this,"startOrNavTime",-1),(0,s.Z)(this,"timeDataLoaded",-1),(0,s.Z)(this,"isFirstRender",!1),(0,s.Z)(this,"isRerank",!1),(0,s.Z)(this,"resetCompleted",!1),(0,s.Z)(this,"logModule",null),(0,s.Z)(this,"flyoutData",null),(0,s.Z)(this,"published",!1),this.startOrNavTime=t??-1,this.timeDataLoaded=e??-1,this.id=Er(),this.isFirstRender=i,this.isPDP=n??!1,setTimeout((()=>{this.resetMarkers()}),Or.resetTimeoutMS)}markEvent(t){if(!Or.throttled())switch(t){case Dr.FlyoutEdgeFlyoutV2FetchLoaded:this.addMark(t);break;case Dr.FlyoutRenderEnd:this.addMark(t),this.publish(),this.resetMarkers();break;default:this.addMark(t)}}resetMarkers(){try{if(Or.throttled()||this.resetCompleted)return;this.addedMarkers.forEach((t=>performance.clearMarks(t))),this.resetCompleted=!0}catch(t){}}publish(){if(this.published||Or.throttled())return;if(!this.logModule||!this.flyoutData)return;const t=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutEdgeFlyoutV2FetchLoaded):-1,e=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutDOMContentLoaded):-1,n=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutInitialDataReceived):-1,o=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutManifestFetchStart):-1,a=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutManifestFetchEnd):-1,s=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutHashFetchStart):-1,r=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutHashFetchEnd):-1,l=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutFastInitializeStart):-1,c=this.isFirstRender?this.getLatestGlobalEntryValue(Dr.FlyoutFastInitializeEnd):-1,d=this.getLatestEntryValue(Dr.FlyoutNavigation),u=this.getLatestEntryValue(Dr.FlyoutLoadTimeDataUpdate),h=this.getLatestEntryValue(Dr.FlyoutInitializeStart),p=this.getLatestEntryValue(Dr.FlyoutRefreshStart),g=this.getLatestEntryValue(Dr.FlyoutRemoveRenderedModulesStart),m=this.getLatestEntryValue(Dr.FlyoutRemoveRenderedModulesEnd),f=this.getLatestEntryValue(Dr.FlyoutInitializeModuleDataStart),C=this.getLatestEntryValue(Dr.FlyoutInitializeModuleDataEnd),S=this.getLatestEntryValue(Dr.FlyoutRenderStart),y=this.getLatestEntryValue(Dr.FlyoutRenderEnd),v=new Ir(this.id,this.flyoutData.common?.domain,this.fetchURL,this.openedWith,this.isSupportedDomain,this.isFallback,this.isPane,this.isFirstRender,this.isPDP,this.isRerank,this.startOrNavTime,this.timeDataLoaded,t,e,n,o,a,s,r,l,c,d,u,h,p,g,m,f,C,S,y);this.logModule?.LogInfoEvent(i.R.RenderTimeline,"",v),this.published=!0}setIsFallback(t){this.isFallback=t??!1}setIsRerank(t){this.isRerank=t??!1}setFetchUrl(t){this.fetchURL=t??""}addLogModule(t){this.logModule=t}addFlyoutData(t){this.flyoutData=t,this.isSupportedDomain=t?.common?.isDomainEligible??!1,this.isPane=t?.common?.isPane??!1,this.openedWith=t?.common?.openedWith?.toString()??""}setIsSupportedDomain(t){this.isSupportedDomain=t}setIsPane(t){this.isPane=t}getLatestGlobalEntryValue(t){return performance.getEntriesByName(t)?.at(-1)?.startTime??-1}getLatestEntryValue(t){const e=this.getMarkerName(t);return performance.getEntriesByName(e)?.at(-1)?.startTime??-1}addMark(t){const e=this.getMarkerName(t);this.addedMarkers.add(e),performance.mark(e)}getMarkerName(t){return t+"-"+this.id}}(0,s.Z)(Or,"resetTimeoutMS",5e4);class kr extends Ki{handleImageContentChange(){this.imageContainer.classList.toggle("image",this.image.assignedNodes().length>0)}}var wr;rn([mn.Lj],kr.prototype,"isAffiliate",void 0),function(t){t.Canvas="Canvas",t.CanvasText="CanvasText",t.LinkText="LinkText",t.VisitedText="VisitedText",t.ActiveText="ActiveText",t.ButtonFace="ButtonFace",t.ButtonText="ButtonText",t.Field="Field",t.FieldText="FieldText",t.Highlight="Highlight",t.HighlightText="HighlightText",t.GrayText="GrayText"}(wr||(wr={}));const Nr=kr.compose({baseName:"attribution",styles:(t,e)=>hn`
+        ${jn("inline-flex")} :host {
+            box-sizing: border-box;
+            font-family: ${Xn.SVJ};
+            font-size: ${Xn.sNp};
+            font-weight: 400;
+            line-height: ${Xn.vgC};
+            align-items: center;
+            color: ${Xn.Q5n};
+            min-height: 16px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: row;
+            column-gap: 8px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .content.affiliate {
+            align-items: center;
+            overflow: unset;
+        }
+
+        .image {
+            display: flex;
+            margin-inline-end: calc(${Xn._5n} * 2px);
+        }
+    `.withBehaviors(zn(hn`
+                :host,
+                .content {
+                    color: ${wr.CanvasText};
+                    fill: currentcolor;
+                }
+            `)),template:(t,e)=>Vn`
+    <span part="image" ${yo("imageContainer")}>
+        <slot
+            name="image"
+            ${yo("image")}
+            @slotchange=${t=>t.handleImageContentChange()}
+        ></slot>
+    </span>
+    <span part="content" class="content ${t=>t.isAffiliate?"affiliate":""}">
+        <slot></slot>
+    </span>
+`});class Rr extends Ki{handleCTALinkClick(t){return t.preventDefault(),t.stopPropagation(),this.onCTAClick(this.ctaUrl),!1}}rn([ai.LO],Rr.prototype,"onCTAClick",void 0),rn([mn.Lj],Rr.prototype,"backgroundStyles",void 0),rn([mn.Lj],Rr.prototype,"titleText",void 0),rn([mn.Lj],Rr.prototype,"ctaText",void 0),rn([mn.Lj],Rr.prototype,"ctaUrl",void 0);const Mr=hn`
+.banner-card-container {
+    padding: 20px 0;
+    margin: 0 20px;
+}
+
+.banner-card {
+    width: 100%;
+    height: 189px;
+    background: ${Xn._Bj};
+    box-shadow: none;
+}
+
+.banner-card:hover {
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.banner-card-background {
+    background: var(--shopping-stripe-background, ${Xn._Bj});
+    background-position: left bottom;
+    width: 100%;
+    height: 189px;
+    transform: scaleX(-1);
+}
+
+.banner-info {
+    position: absolute;
+    inset: 0;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.title {
+    color: var(--shopping-stripe-heading-color);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 24px;
+}
+
+.cta-text {
+    margin-top: 6px;
+    text-decoration: underline;
+    color: var(--shopping-stripe-heading-color);
+}
+
+@media (-ms-high-contrast: active) {
+    .banner-card {
+        border: 1px solid linkText;
+        color: linkText;
+    }
+
+    .banner-card:hover {
+        outline: 1px solid highlight;
+    }
+}
+`,_r=Vn`
+<a
+    class="anchor-wrapper"
+    target="_blank"
+    href="${t=>t.ctaUrl}"
+    aria-label="${t=>`${t.titleText} - ${t.ctaText}`}"
+    @click="${(t,e)=>t.handleCTALinkClick(e.event)}">
+    <fluent-card class="banner-card" style="${t=>t.backgroundStyles}">
+                <div class="banner-card-background"></div>
+                <div class="banner-info">
+                    <div class="banner-info-inner">
+                        <div class="title">${t=>t.titleText}</div>
+                        <div class="cta-text">
+                            ${t=>t.ctaText}
+                        </div>
+                    </div>
+                </div>
+    </fluent-card>
+</a>
+`,Lr=Vn`<fluent-card class="banner-card"></fluent-card>`,Ur=Rr.compose({baseName:"banner-card",shadowOptions:{delegatesFocus:!0},styles:Mr,template:(t,e)=>Vn`
+    <template>
+        <div class="banner-card-container">
+        ${ja((t=>t.titleText),_r)}
+        ${ja((t=>!t.titleText),Lr)}
+        </div>
+    </template>
+`});class Hr extends Vo{constructor(){super(...arguments),this.isFirst=!1,this.isLast=!1,this.isPane=!1}}rn([mn.Lj],Hr.prototype,"minPurchaseValue",void 0),rn([mn.Lj],Hr.prototype,"cashBackAmount",void 0),rn([mn.Lj],Hr.prototype,"scope",void 0),rn([mn.Lj],Hr.prototype,"expireTime",void 0),rn([mn.Lj],Hr.prototype,"domain",void 0),rn([mn.Lj],Hr.prototype,"cashbackStr",void 0),rn([ai.LO],Hr.prototype,"isFirst",void 0),rn([ai.LO],Hr.prototype,"isLast",void 0),rn([mn.Lj],Hr.prototype,"isPane",void 0);const Fr=hn`
+${jn("grid")} :host {
+   --content-max-lines: 2;
+   outline: none;
+   font-family: ${Xn.SVJ};
+   font-size: ${Xn.sNp};
+   font-weight: 600;
+   line-height: ${Xn.vgC};
+   min-width: calc(${Uo} * 1px);
+   border-radius: calc(${Xn.rSr} * 1px);
+   box-sizing: border-box;
+   color: ${Xn.CHi};
+   fill: currentcolor;
+   cursor: pointer;
+   position: relative;
+}
+:host {
+   display: block;
+   box-sizing: border-box;
+}
+:host(:hover) {
+   background: linear-gradient(265.08deg, rgba(36, 255, 0, 0.06) -6.71%, rgba(0, 210, 255, 0.06) 38.87%, rgba(255, 188, 125, 0.06) 93.88%);
+}
+.control:${Mo} {
+   box-shadow: 0 0 0 calc(${Xn.vxp} * 1px) ${Xn.yGg};
+}
+.aCashbackCardWrapper {
+   display: grid;
+   height: 100px;
+   width: 100%;
+   align-items: center;
+   gap: 15px;
+   padding: 12px 12px;
+   box-sizing: border-box;
+   text-decoration: none;
+   background: transparent;
+   outline: none;
+   border: none;
+   color: inherit;
+   fill: inherit;
+   border-radius: 0px;
+   border-top: var(--product-wrapper-border, 1px solid rgb(236, 236, 236));
+   position: relative;
+}
+.aCashbackCardWrapperPane {
+   display: grid;
+   grid-template-columns: 66px 1fr;
+   height: 80px;
+   width: 100%;
+   align-items: center;
+   gap: 15px;
+   box-sizing: border-box;
+   text-decoration: none;
+   outline: none;
+   border: none;
+   color: inherit;
+   fill: inherit;
+   background-color: #FFFFFF;
+   border-radius: 0px;
+   padding: 0px 16px;
+   position: relative;
+}
+.minPurchaseValue {
+   color: var(--text-price-color, rgba(0, 0, 0, 0.83));
+   margin-left: 2px;
+}
+.favIconRow {
+   display: flex;
+   column-gap: 6px;
+}
+.isFirst {
+   border-top-left-radius: 8px;
+   border-top-right-radius: 8px;
+}
+.isLast {
+   border-bottom-left-radius: 8px;
+   border-bottom-right-radius: 8px;
+}
+.divPriceInfo {
+   display: flex;
+   flex-direction: column;
+   row-gap: 5px;
+   margin-left: auto;
+}
+.divPrice {
+   display = inline-flex;
+   justify-content = center;
+}
+.divCommissionValue {
+   display: inline-flex;
+   margin: 0px;
+   vertical-align: middle;
+}
+.pcbSpanCommissionValueSmall {
+   background: #036AC4;
+   height: 18px;
+   box-sizing: border-box;
+   display: flex;
+   line-height: 12px;
+   font-size: 14px;
+   color: #fff;
+   font-weight: 600;
+   float: left;
+   align-items: center;
+}
+.pcbSpanCommissionValueLarge {
+   background: #036AC4;
+   height: 30px;
+   box-sizing: border-box;
+   display: flex;
+   line-height: 24px;
+   font-size: 24px;
+   color: #fff;
+   font-weight: 600;
+   float: left;
+   align-items: center;
+}
+.cashbackStr {
+   color: var(--text-price-color, rgba(0, 0, 0, 0.83));
+}
+.priceDiv {
+   display: inline-flex;
+   column-gap: 3px;
+}
+.txtPrice {
+   font-size: 16px;
+   line-height: 22px;
+   text-align: right;
+   color: var(--text-price-color, rgba(0, 0, 0, 0.83));
+   font-weight: 600;
+}
+.txtDescription {
+   display: -webkit-box;
+   -webkit-line-clamp: 1;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+   font-style: normal;
+   text-align: left;
+   max-width: 200px;
+}
+.txtDescriptionFirst {
+   font-weight: 600;
+   font-size: 16px;
+   line-height: 22px;
+}
+.txtDescriptionElse{
+   font-weight: 400;
+   font-size: 12px;
+   line-height: 16px;
+}
+.txtExpireTime {
+   font-size: 12px;
+   line-height: 16px;
+   text-align: right;
+   color: var(--text-red-savings-color, #DE3700);
+   font-weight: 400;
+}
+.txtCashbackFirst {
+   font-style: normal;
+   font-weight: 600;
+   font-size: 32px;
+   line-height: 40px;
+   color: #008A21;
+}
+.divTopAnnotation {
+   display: grid;
+   grid-template-columns: auto 1fr;
+   align-items: center;
+}
+.divAttribution {
+   display: grid;
+   grid-template-columns: auto minmax(0px, 1fr);
+}
+.divTextContent {
+   display: flex;
+   flex-direction: row;
+   margin-top: 9px;
+   min-width: 0;
+   align-item: center;
+}
+.divCashbackAmount{
+   font-size: 12px;
+   font-weight: 600;
+   line-height: 16px;
+}
+::slotted([slot="cashBack"]){
+   font-size: 12px;
+   line-height: 16px;
+   text-align: left;
+   align-self: center;
+   font-weight: 400;
+   color: var(--text-price-color, rgba(0, 0, 0, 0.83));
+}
+::slotted([slot="expireTime"]) {
+   font-size: 12px;
+   line-height: 16px;
+   text-align: right;
+   color: var(--text-price-color, rgba(0, 0, 0, 0.83));
+   font-weight: 400;
+}
+::slotted([slot="image"]) {
+   max-width: 66px;
+   max-height: 66px;
+}
+@media (prefers-color-scheme: dark) {
+   .txtPrice {
+       color: var(--text-price-color, #FFFFFF);
+   }
+   .::slotted([slot="expireTime"]) {
+      color: var(--text-price-color, #FFFFFF);
+   }
+   ::slotted([slot="cashBack"]){
+      color:  var(--text-retailer-color, #FFFFFF);
+   }
+   .aCashbackCardWrapperPane {
+      background-color: rgb(66, 66, 66);
+   }
+}
+`.withBehaviors(zn(hn`
+   :host {
+       forced-color-adjust: auto;
+   }
+
+   :host .control:hover,
+   :host .control:${Mo} {
+       forced-color-adjust: none;
+       box-shadow: inset 0 0 0 calc((${Xn.Han} * 1px)) ${wr.ButtonText};
+   }
+
+   :host([href]),
+   :host([href]) .control {
+       color: ${wr.LinkText};
+       border-color: ${wr.LinkText};
+   }
+
+   :host([href]) .control:hover,
+   :host([href]) .control:${Mo} {
+       forced-color-adjust: none;
+       box-shadow: inset 0 0 0 calc((${Xn.Han} * 1px)) ${wr.LinkText};
+   }
+   ::slotted([slot="image"]),
+   ::slotted([slot="start"]),
+   ::slotted([slot="end"]) {
+       color: ${wr.ButtonText};
+       fill: currentcolor;
+   }
+`)),Br=Hr.compose({baseName:"cashback-card",shadowOptions:{delegatesFocus:!0},styles:Fr,template:(t,e)=>Vn`
+    <template>
+        <a
+        class="${t=>t.isPane?"aCashbackCardWrapperPane control":"aCashbackCardWrapper control"} ${t=>t.isFirst?"isFirst":""} ${t=>t.isLast?"isLast":""}"
+        part="control"
+        ${yo("control")}
+        download="${t=>t.download}"
+        href="#"
+        hreflang="${t=>t.hreflang}"
+        ping="${t=>t.ping}"
+        referrerpolicy="${t=>t.referrerpolicy}"
+        rel="${t=>t.rel}"
+        target="${t=>t.target}"
+        type="${t=>t.type}"
+        aria-atomic="${t=>t.ariaAtomic}"
+        aria-busy="${t=>t.ariaBusy}"
+        aria-controls="${t=>t.ariaControls}"
+        aria-current="${t=>t.ariaCurrent}"
+        aria-describedBy="${t=>t.ariaDescribedby}"
+        aria-details="${t=>t.ariaDetails}"
+        aria-disabled="${t=>t.ariaDisabled}"
+        aria-errormessage="${t=>t.ariaErrormessage}"
+        aria-expanded="${t=>t.ariaExpanded}"
+        aria-flowto="${t=>t.ariaFlowto}"
+        aria-haspopup="${t=>t.ariaHaspopup}"
+        aria-hidden="${t=>t.ariaHidden}"
+        aria-invalid="${t=>t.ariaInvalid}"
+        aria-keyshortcuts="${t=>t.ariaKeyshortcuts}"
+        aria-label="${t=>t.ariaLabel}"
+        aria-labelledby="${t=>t.ariaLabelledby}"
+        aria-live="${t=>t.ariaLive}"
+        aria-owns="${t=>t.ariaOwns}"
+        aria-relevant="${t=>t.ariaRelevant}"
+        aria-roledescription="${t=>t.ariaRoledescription}">
+            <slot name="image"></slot>
+            <div class="divContent" part="divContent">
+                <div class="favIconRow">
+                <slot name="icon"></slot>
+                ${ja((t=>t.scope),Vn`<span class="txtDescription ${t=>(t.isFirst,"txtDescriptionElse")}" title="${t=>t.scope}">${t=>t.scope}</span>`)}
+                </div>
+                <div class="divTextContent" part="divTextContent">
+                    <div class="divTopAnnotation">
+                        <msft-attribution class="divAttribution" part="divAttribution">
+                    <div class="priceDiv">
+                        <div class="divCommissionValue">
+                            <div>
+                                <svg width="4" height="18" viewBox="0 0 4 18" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 3C0 1.34315 1.34315 0 3 0H4V18H3C1.34315 18 0 16.6569 0 15V3Z" fill="#036AC4"/>
+                                </svg>
+                            </div>
+                            <div class="pcbSpanCommissionValueSmall">
+                                ${t=>t.cashBackAmount}
+                            </div>
+                            <div aria-hidden="true">
+                                <svg width="8" height="18" viewBox="0 0 8 18" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.73963 16.6933C2.18051 17.511 1.25378 18 0.263187 18H-1.19209e-07V0H0.263187C1.25378 0 2.18051 0.488995 2.73963 1.30671L6.84219 7.30671C7.54027 8.32765 7.54027 9.67235 6.84219 10.6933L2.73963 16.6933Z" fill="#036AC4"/>
+                                </svg>
+                            </div>
+                            ${ja((t=>t.minPurchaseValue),Vn`
+                             <span class="minPurchaseValue">${t=>t.minPurchaseValue}</span>
+                            `)}
+                        </div>
+                        <div class="cashbackStr">
+                         ${t=>t.cashbackStr}
+                        </div>
+                    </div>
+                        </msft-attribution>
+                    </div>
+                    <div class="divPriceInfo" part="divPriceInfo">
+                        ${ja((t=>t.expireTime),Vn`
+                        <span class="txtExpireTime" part="txtExpireTime">
+                            ${t=>t.expireTime}</span>`)}
+                        <slot name="expireTime"></slot>
+                    </div>
+                </div>
+                <slot name="end">
+            </div>
+        </a>
+    </template>
+`});class Zr extends Vo{}rn([mn.Lj],Zr.prototype,"description",void 0);const Gr=hn`
+    ${jn("grid")} :host {
+        --content-max-lines: 2;
+        outline: none;
+        font-family: ${Xn.SVJ};
+        font-size: ${Xn.sNp};
+        font-weight: 600;
+        line-height: ${Xn.vgC};
+        min-width: calc(${Uo} * 1px);
+        border-radius: calc(${Xn.rSr} * 1px);
+        box-sizing: border-box;
+        color: ${Xn.CHi};
+        fill: currentcolor;
+        cursor: default;
+        position: relative;
+    }
+    .cardWrapper {
+        display: block;
+        height: min-content;
+        box-sizing: border-box;
+        width: 310px;
+        background-color: #fff;
+        position: absolute;
+        z-index: 10000;
+        outline: none;
+        padding: 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+    }
+    .divContent {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+    }
+    .imageWrapper {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+    }
+    .textWrapper {
+        width: 220px;
+        height: min-content;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .hyperlinkWrapper {
+        cursor: pointer;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 4.5px;
+    }
+    ::slotted([slot="image"]) {
+        pointer-events: none;
+        height: 40px;
+        width: 40px;
+        border-radius: 8px;
+    }
+    ::slotted([slot="description"]) {
+        margin: 0;
+    }
+    ::slotted([slot="hyperlink"]) {
+        text-decoration: none;
+        color: #036ac4;
+        height: 20px;
+        line-height: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+        .cardWrapper {
+            background-color: var(--fill-color);
+        }
+        .textWrapper {
+            color: #fff;
+        }
+        ::slotted([slot="hyperlink"]) {
+            color: #63ade5;
+        }
+        #hyperlinkIcon {
+            fill: #fff;
+        }
+    }
+`,Vr=Zr.compose({baseName:"cashback-header-card",shadowOptions:{delegatesFocus:!0},styles:Gr,template:(t,e)=>Vn`
+    <template>
+        <div
+        class="cardWrapper"
+        part="control"
+        ${yo("control")}
+        download="${t=>t.download}"
+        href="#"
+        hreflang="${t=>t.hreflang}"
+        ping="${t=>t.ping}"
+        referrerpolicy="${t=>t.referrerpolicy}"
+        rel="${t=>t.rel}"
+        target="${t=>t.target}"
+        type="${t=>t.type}"
+        aria-atomic="${t=>t.ariaAtomic}"
+        aria-busy="${t=>t.ariaBusy}"
+        aria-controls="${t=>t.ariaControls}"
+        aria-current="${t=>t.ariaCurrent}"
+        aria-describedBy="${t=>t.ariaDescribedby}"
+        aria-details="${t=>t.ariaDetails}"
+        aria-disabled="${t=>t.ariaDisabled}"
+        aria-errormessage="${t=>t.ariaErrormessage}"
+        aria-expanded="${t=>t.ariaExpanded}"
+        aria-flowto="${t=>t.ariaFlowto}"
+        aria-haspopup="${t=>t.ariaHaspopup}"
+        aria-hidden="${t=>t.ariaHidden}"
+        aria-invalid="${t=>t.ariaInvalid}"
+        aria-keyshortcuts="${t=>t.ariaKeyshortcuts}"
+        aria-label="${t=>t.ariaLabel}"
+        aria-labelledby="${t=>t.ariaLabelledby}"
+        aria-live="${t=>t.ariaLive}"
+        aria-owns="${t=>t.ariaOwns}"
+        aria-relevant="${t=>t.ariaRelevant}"
+        aria-roledescription="${t=>t.ariaRoledescription}">
+            <div class="divContent" part="divContent">
+                <div class="imageWrapper">
+                    <slot name="image"></slot>
+                </div>
+                <div class="textWrapper">
+                    <slot name="description"></slot>
+                    <div class="hyperlinkWrapper">
+                        <slot name="hyperlink"></slot>
+                        <svg aria-hidden="true" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path id="hyperlinkIcon" d="M4.25 4.375C4.25 4.27344 4.28711 4.18555 4.36133 4.11133L7.47266 1H5.375C5.27344 1 5.18555 0.962891 5.11133 0.888672C5.03711 0.814453 5 0.726562 5 0.625C5 0.523438 5.03711 0.435547 5.11133 0.361328C5.18555 0.287109 5.27344 0.25 5.375 0.25H8.375C8.47656 0.25 8.56445 0.285156 8.63867 0.355469C8.71289 0.425781 8.75 0.511719 8.75 0.613281V3.625C8.75 3.72656 8.71289 3.81445 8.63867 3.88867C8.56445 3.96289 8.47656 4 8.375 4C8.27344 4 8.18555 3.96289 8.11133 3.88867C8.03711 3.81445 8 3.72656 8 3.625V1.52734L4.88867 4.63867C4.81445 4.71289 4.72656 4.75 4.625 4.75C4.52344 4.75 4.43555 4.71289 4.36133 4.63867C4.28711 4.56445 4.25 4.47656 4.25 4.375ZM1.9707 8.5C1.77539 8.5 1.58984 8.46094 1.41406 8.38281C1.23828 8.30469 1.08203 8.19727 0.945312 8.06055C0.808594 7.92383 0.701172 7.76758 0.623047 7.5918C0.544922 7.41602 0.503906 7.22852 0.5 7.0293V2.4707C0.5 2.27539 0.539062 2.08984 0.617188 1.91406C0.695312 1.73828 0.802734 1.58203 0.939453 1.44531C1.07617 1.30859 1.23242 1.20117 1.4082 1.12305C1.58398 1.04492 1.77148 1.00391 1.9707 1H3.875C3.97656 1 4.06445 1.03711 4.13867 1.11133C4.21289 1.18555 4.25 1.27344 4.25 1.375C4.25 1.47656 4.21289 1.56445 4.13867 1.63867C4.06445 1.71289 3.97656 1.75 3.875 1.75H2C1.89453 1.75 1.79688 1.76953 1.70703 1.80859C1.61719 1.84766 1.53906 1.90039 1.47266 1.9668C1.40625 2.0332 1.35156 2.11328 1.30859 2.20703C1.26562 2.30078 1.24609 2.39844 1.25 2.5V7C1.25 7.10547 1.26953 7.20312 1.30859 7.29297C1.34766 7.38281 1.40039 7.46289 1.4668 7.5332C1.5332 7.60352 1.61133 7.65625 1.70117 7.69141C1.79102 7.72656 1.89062 7.74609 2 7.75H6.5C6.60547 7.75 6.70312 7.73047 6.79297 7.69141C6.88281 7.65234 6.96094 7.59961 7.02734 7.5332C7.09375 7.4668 7.14844 7.38672 7.19141 7.29297C7.23438 7.19922 7.25391 7.10156 7.25 7V5.125C7.25 5.02344 7.28711 4.93555 7.36133 4.86133C7.43555 4.78711 7.52344 4.75 7.625 4.75C7.72656 4.75 7.81445 4.78711 7.88867 4.86133C7.96289 4.93555 8 5.02344 8 5.125V7.0293C8 7.22461 7.96094 7.41016 7.88281 7.58594C7.80469 7.76172 7.69727 7.91797 7.56055 8.05469C7.42383 8.19141 7.26758 8.29883 7.0918 8.37695C6.91602 8.45508 6.72852 8.49609 6.5293 8.5H1.9707Z" fill="#717171"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+`});class $r extends Vo{}rn([mn.Lj],$r.prototype,"description",void 0),rn([mn.Lj],$r.prototype,"subtitle",void 0);const Wr=hn`
+${jn("grid")} :host {
+   --content-max-lines: 2;
+   outline: none;
+   font-family: ${Xn.SVJ};
+   font-size: ${Xn.sNp};
+   font-weight: 600;
+   line-height: ${Xn.vgC};
+   min-width: calc(${Uo} * 1px);
+   border-radius: calc(${Xn.rSr} * 1px);
+   box-sizing: border-box;
+   color: ${Xn.CHi};
+   fill: currentcolor;
+   cursor: pointer;
+   height: 100px;
+   position: relative;
+}
+:host {
+   display: block;
+   box-sizing: border-box;
+}
+.control:${Mo} {
+   box-shadow: 0 0 0 calc(${Xn.vxp} * 1px) ${Xn.yGg};
+}
+.wrapper {
+   display: block;
+   height: 100%;
+   width: 100%;
+   align-items: center;
+   gap: 15px;
+   box-sizing: border-box;
+   text-decoration: none;
+   outline: none;
+   border: none;
+   color: inherit;
+   fill: inherit;
+   border-radius: 8px;
+   position: relative;
+   cursor: default;
+   padding: 0;
+}
+.image {
+   height: 123px;
+}
+.divTextContent {
+   display: flex;
+   flex-direction: column;
+   row-gap: 0px;
+   padding: 5px;
+   min-width: 0;
+   padding: 0;
+}
+.description {
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   font-weight: 600;
+   font-size: 20px;
+   line-height: 26px;
+   text-align: center;
+   margin: 0;
+}
+.subtitle {
+   font-size: 14px;
+   line-height: 18px;
+   text-align: center;
+   color: #616161;
+   font-weight: 400;
+   padding-top: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  .subtitle {
+     color: #ADADAD;
+  }
+}
+`.withBehaviors(zn(hn`
+   :host {
+       forced-color-adjust: auto;
+   }
+
+   :host .control:hover,
+   :host .control:${Mo} {
+       forced-color-adjust: none;
+       box-shadow: inset 0 0 0 calc((${Xn.Han} * 1px)) ${wr.ButtonText};
+   }
+
+   :host([href]),
+   :host([href]) .control {
+       color: ${wr.LinkText};
+       border-color: ${wr.LinkText};
+   }
+
+   :host([href]) .control:hover,
+   :host([href]) .control:${Mo} {
+       forced-color-adjust: none;
+       box-shadow: inset 0 0 0 calc((${Xn.Han} * 1px)) ${wr.LinkText};
+   }
+   ::slotted([slot="image"]),
+   ::slotted([slot="start"]),
+   ::slotted([slot="end"]) {
+       color: ${wr.ButtonText};
+       fill: currentcolor;
+   }
+`)),zr=$r.compose({baseName:"consent-card",shadowOptions:{delegatesFocus:!0},styles:Wr,template:(t,e)=>Vn`
+    <template>
+        <a
+        class="wrapper control"
+        part="control"
+        ${yo("control")}
+        download="${t=>t.download}"
+        href="#"
+        hreflang="${t=>t.hreflang}"
+        ping="${t=>t.ping}"
+        referrerpolicy="${t=>t.referrerpolicy}"
+        rel="${t=>t.rel}"
+        target="${t=>t.target}"
+        type="${t=>t.type}"
+        aria-atomic="${t=>t.ariaAtomic}"
+        aria-busy="${t=>t.ariaBusy}"
+        aria-controls="${t=>t.ariaControls}"
+        aria-current="${t=>t.ariaCurrent}"
+        aria-describedBy="${t=>t.ariaDescribedby}"
+        aria-details="${t=>t.ariaDetails}"
+        aria-disabled="${t=>t.ariaDisabled}"
+        aria-errormessage="${t=>t.ariaErrormessage}"
+        aria-expanded="${t=>t.ariaExpanded}"
+        aria-flowto="${t=>t.ariaFlowto}"
+        aria-haspopup="${t=>t.ariaHaspopup}"
+        aria-hidden="${t=>t.ariaHidden}"
+        aria-invalid="${t=>t.ariaInvalid}"
+        aria-keyshortcuts="${t=>t.ariaKeyshortcuts}"
+        aria-label="${t=>t.ariaLabel}"
+        aria-labelledby="${t=>t.ariaLabelledby}"
+        aria-live="${t=>t.ariaLive}"
+        aria-owns="${t=>t.ariaOwns}"
+        aria-relevant="${t=>t.ariaRelevant}"
+        aria-roledescription="${t=>t.ariaRoledescription}">
+            <slot class="image" name="image"></slot>
+            <div class="divTextContent" part="divTextContent">
+                <span class="description" title="${t=>t.description}">${t=>t.description}</span>
+                <span class="subtitle" title="${t=>t.subtitle}">${t=>t.subtitle}</span>
+                <slot name="end">
+            </div>
+        </a>
+    </template>
+`});class Kr extends Ki{handleFooterContentChange(){this.footerContainer.classList.toggle("footer",this.footer.assignedNodes().length>0)}handleActionsContentChange(){this.actionsContainer.classList.toggle("actions",this.actions.assignedNodes().length>0)}handleHeaderIconContentChange(){this.headerIconContainer.classList.toggle("header-icon",this.headerIcon.assignedNodes().length>0)}handleStartContentChange(){this.startContentContainer.classList.toggle("start-content",this.startContent.assignedNodes().length>0)}}rn([(0,mn.Lj)({attribute:"fixed-title"})],Kr.prototype,"fixedTitle",void 0),rn([(0,mn.Lj)({mode:"fromView"})],Kr.prototype,"title",void 0),rn([(0,mn.Lj)({attribute:"sub-title",mode:"fromView"})],Kr.prototype,"subTitle",void 0),rn([ai.LO],Kr.prototype,"footerSlottedNodes",void 0),rn([ai.LO],Kr.prototype,"actionsSlottedNodes",void 0),rn([ai.LO],Kr.prototype,"startContentSlottedNodes",void 0);const jr=Kr.compose({baseName:"edge-shopping",styles:(t,e)=>hn`
+        ${jn("flex")} :host {
+            --side-padding: 12px;
+            flex-direction: column;
+            height: 100%;
+            font-size: ${Xn.cSu};
+            line-height: ${Xn.RUt};
+        }
+
+        .content {
+            overflow: hidden;
+            overflow-y: auto;
+        }
+
+        .header-fixed {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 40px;
+        }
+
+        .header-title-wrapper {
+            display: flex;
+            align-items: center;
+            margin-inline-start: 8px;
+        }
+
+        .header-icon {
+            display: flex;
+            margin-inline-start: 4px;
+        }
+
+        .header-fixed-title {
+            display: inline-block;
+            font-weight: 600;
+            margin-inline-start: 8px;
+            font-size: ${Xn.cSu};
+            line-height: ${Xn.RUt};
+        }
+
+        .header-actions {
+            margin: 6px;
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
+
+        .illustration-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-title,
+        .header-sub-title {
+            display: inline;
+        }
+
+        .header-title {
+            margin: 16px 16px 8px;
+            font-size: ${Xn.b3W};
+            line-height: ${Xn.I7_};
+        }
+
+        .header-sub-title {
+            margin: 0 32px 8px 32px;
+            font-weight: 600;
+            font-size: ${Xn.cSu};
+            line-height: ${Xn.RUt};
+        }
+
+        .sections {
+            padding: 0 var(--side-padding);
+        }
+
+        .footer,
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer {
+            padding: 10px 12px;
+            border-top: calc(${Xn.Han} * 1px) solid ${Xn.dtw};
+        }
+
+        ::slotted([slot="feedback"]) {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-top: calc(${Xn.Han} * 1px) solid ${Xn.dtw};
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - 24px);
+            padding: 10px 12px 13px;
+            border-bottom: calc(${Xn.Han} * 1px) solid ${Xn.dtw};
+        }
+
+        .footer__hidden,
+        .actions__hidden {
+            display: none;
+        }
+
+        .start-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 12px;
+        }
+
+        .start-content__hidden {
+            display: none;
+        }
+    `,template:(t,e)=>Vn`
+    <template>
+        <header class="header-fixed" part="header-fixed">
+            <div class="header-title-wrapper">
+                <span part="header-icon" aria-hidden="true" ${yo("headerIconContainer")}>
+                    <slot
+                        name="header-icon"
+                        ${yo("headerIcon")}
+                        @slotchange=${t=>t.handleHeaderIconContentChange()}
+                    ></slot>
+                </span>
+                <h1 class="header-fixed-title" part="header-fixed-title">
+                    ${t=>t.fixedTitle}
+                </h1>
+            </div>
+            <div class="header-actions" part="header-actions">
+                <slot name="header-actions"></slot>
+            </div>
+        </header>
+        <div class="content" part="content">
+            <div
+                class="${t=>t.startContentSlottedNodes&&t.startContentSlottedNodes.length?"start-content":"start-content__hidden"}"
+                part="start-content"
+                ${yo("startContentContainer")}
+            >
+                <slot
+                    name="start-content"
+                    ${yo("startContent")}
+                    ${Oo("startContentSlottedNodes")}
+                    @slotchange="${t=>t.handleStartContentChange()}"
+                ></slot>
+            </div>
+            <div class="header" part="header">
+                <slot name="header-content" part="header-content">
+                    ${ja((t=>t.title),Vn`
+                            <h2 class="header-title" part="header-title">
+                                ${t=>t.title}
+                            </h2>
+                        `)}
+                    ${ja((t=>t.subTitle),Vn`
+                            <p class="header-sub-title" part="header-sub-title">
+                                ${t=>t.subTitle}
+                            </p>
+                        `)}
+                </slot>
+                <div
+                    class="${t=>t.actionsSlottedNodes&&t.actionsSlottedNodes.length?"actions":"actions__hidden"}"
+                    part="actions"
+                    ${yo("actionsContainer")}
+                >
+                    <slot
+                        name="actions"
+                        ${yo("actions")}
+                        ${Oo("actionsSlottedNodes")}
+                        @slotchange="${t=>t.handleActionsContentChange()}"
+                    ></slot>
+                </div>
+            </div>
+            <div class="sections" part="sections">
+                <slot></slot>
+            </div>
+            <footer
+                class="${t=>t.footerSlottedNodes&&t.footerSlottedNodes.length?"footer":"footer__hidden"}"
+                aria-hidden="${t=>t.footerSlottedNodes&&t.footerSlottedNodes.length?"false":"true"}"
+                part="footer"
+                ${yo("footerContainer")}
+            >
+                <slot
+                    name="footer"
+                    ${yo("footer")}
+                    ${Oo("footerSlottedNodes")}
+                    @slotchange="${t=>t.handleFooterContentChange()}"
+                ></slot>
+            </footer>
+            <slot name="feedback"></slot>
+        </div>
+    </template>
+`});class Yr extends Ki{constructor(){super(...arguments),this.accordion=!1,this.hideTitle=!1,this.isPane=!1,this.isBlock=!1,this.hasPadding=!1,this.hasTransparentBackground=!1,this.hasSectionEndContent=!1,this.isSingleScroll=!1,this.truncateOverflowedHeader=!1,this.isAiHeading=!1,this.isShadow=!1,this.seeMoreSeparate=!1,this.isHeader=!1,this.headerBlock=!1,this.titleLevel=2,this.isCjk=!1,this.isCjkNotification=!1}connectedCallback(){super.connectedCallback(),null!==this.expanded&&void 0!==this.expanded||(this.expanded=!0)}}rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"accordion",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"expanded",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"hideTitle",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isPane",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isBlock",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"hasPadding",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"hasTransparentBackground",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"hasSectionEndContent",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isSingleScroll",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"truncateOverflowedHeader",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isAiHeading",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isShadow",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"seeMoreSeparate",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isHeader",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"headerBlock",void 0),rn([mn.Lj],Yr.prototype,"titleText",void 0),rn([mn.Lj],Yr.prototype,"titleIcon",void 0),rn([mn.Lj],Yr.prototype,"aiSummryIndicator",void 0),rn([(0,mn.Lj)({attribute:"title-level",converter:mn.Id,mode:"fromView"})],Yr.prototype,"titleLevel",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isCjk",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Yr.prototype,"isCjkNotification",void 0),rn([mn.Lj],Yr.prototype,"countNumber",void 0),rn([mn.Lj],Yr.prototype,"cjkSectionNumberIcon",void 0),rn([ai.LO],Yr.prototype,"childElements",void 0);class qr extends Io{constructor(t,e){super(t,e),this.observer=null,e.childList=!0}observe(){null===this.observer&&(this.observer=new MutationObserver(this.handleEvent.bind(this))),this.observer.observe(this.target,this.options)}disconnect(){this.observer.disconnect()}getNodes(){return"subtree"in this.options?Array.from(this.target.querySelectorAll(this.options.selector)):Array.from(this.target.childNodes)}}function Xr(t){return"string"==typeof t&&(t={property:t}),new yn("fast-children",qr,t)}function Jr(t,e){return e&&e.some((e=>e.slot===t))}const Qr=Yr.compose({baseName:"edge-shopping-section",styles:(t,e)=>hn`
+        :host {
+            overflow: hidden;
+        }
+        .action {
+            color: ${Xn.Avx};
+            font-size: ${Xn.sNp};
+            min-height: 38px;
+            height: auto;
+            display: flex;
+            margin-inline-start: 16px;
+            align-items: center;
+        }
+        .seeMoreSeparateRegion {
+            background-color: var(--fill-color);
+            box-sizing: border-box;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .cjk-region-single-pane {
+          border-radius: 8px;
+          background-color: white;
+          margin-bottom: 12px!important;
+          padding-bottom: 12px!important;
+        }
+        .cjk-region {
+            border-radius: 8px;
+            background-color: white;
+        }
+        .cjk-region-top {
+            border-radius: 8px;
+            background-color: white;
+            margin-bottom: 12px;
+        }
+        .cjk-title {
+            display: flex;
+            direction: row;
+            column-gap: 8px;
+        }
+        .cjk-title-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+
+            color: #2169EB;
+            text-align: justify;
+            font-family: "Segoe UI Variable", "Roboto", Helvetica, Verdana, sans-serif;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .seeMoreSeparateRegion {
+                background-color: #424242;
+            }
+            .cjk-region,
+            .cjk-region-top,
+            .cjk-region-single-pane {
+              background-color: var(--fill-color);
+            }
+        }
+    `.withBehaviors(zn(hn`
+                fluent-accordion-item {
+                    color: ${wr.ButtonText};
+                }
+            `)),template:(t,e)=>Vn`
+    <template ${Xr({property:"childElements",filter:Po()})}>
+        <style>
+            fluent-accordion-item::part(region) {
+                position: relative;
+            }
+        </style>
+        ${ja((t=>t.isPane),Vn`<style>
+                fluent-accordion-item::part(icon) {
+                    background-color: unset;
+                }
+                fluent-accordion-item::part(region) {
+                    padding: 0px;
+                    background-color: unset;
+                    border: none;
+                }
+                fluent-accordion-item {
+                    background-color: unset;
+                    border: none;
+                }
+            </style>`)}
+        ${ja((t=>t.hasTransparentBackground),Vn`<style>
+            fluent-accordion-item::part(region) {
+                    background-color: unset!important;
+                }
+            </style>`)}
+        ${ja((t=>t.accordion&&!t.isSingleScroll),Vn`
+                <fluent-accordion part="control">
+                    ${ja((t=>t.hideTitle),Vn`<style>
+                        fluent-accordion-item::part(heading) {
+                            display: none!important;
+                        }
+                        </style>`)}
+                    ${ja((t=>t.isBlock),Vn`<style>
+                        fluent-accordion-item::part(region) {
+                            margin: 0 20px 20px 20px;
+                            background-color: var(--fill-color);
+                            box-sizing: border-box;
+                            border-radius: 8px;
+                        }
+                        fluent-accordion-item::part(action) {
+                            margin-inline-start: 0px;
+                            height: auto;
+                        }
+                        @media (prefers-color-scheme: dark) {
+                            fluent-accordion-item::part(region) {
+                                background-color: #424242;
+                            }
+                        }
+                        </style>`)}
+                    ${ja((t=>t.hasPadding),Vn`<style>
+                            fluent-accordion-item::part(region) {
+                                padding: 10px!important;
+                            }
+                        </style>`)}
+                    ${ja((t=>t.titleIcon),Vn`<style>
+                            .headerIcon img {
+                                max-width: 100%;
+                                max-height: 100%;
+                                display: inline-block;
+                            }
+                            .headerIcon {
+                                height: 24px;
+                                width: 24px;
+                                display: inline-block; /* Make the span a block container */
+                                overflow: hidden; /* Hide any content that overflows */
+                                padding-inline-start: 8px;
+                                text-align: center;
+                            }
+                            .headerAiSummaryText {
+                                color: var(--neutral-foreground-hint);
+                                font-size: 0.65em;
+                                font-weight: 400;
+                            }
+                            .headerIconContainer {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                            }
+                            .headerTextIcon {
+                                display: flex;
+                            }
+                        </style>`)}
+                    <fluent-accordion-item
+                        part="item"
+                        class="item ${t=>t.seeMoreSeparate&&t.isHeader?"seeMoreSeparateRegion":""} ${t=>t.isCjk?"cjk-region":""}"
+                        expanded="${t=>t.expanded?"true":"false"}"
+                        heading-level="${t=>t.titleLevel}"
+                    >
+                        <svg
+                            class="icon"
+                            part="expanded-icon"
+                            slot="expanded-icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 12 12"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                fill="currentcolor"
+                                d="M11.4551 8.98242L6 3.5332L0.544922 8.98242L0.0175781 8.45508L6 2.4668L11.9824 8.45508L11.4551 8.98242Z"
+                            />
+                        </svg>
+                        <svg
+                            class="icon"
+                            part="collapsed-icon"
+                            slot="collapsed-icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                fill="currentcolor"
+                                d="M11.3613 2.73633L11.8887 3.26367L6 9.15234L0.111328 3.26367L0.638672 2.73633L6 8.09766L11.3613 2.73633Z"
+                                fill="black"
+                            />
+                        </svg>
+
+                        ${ja((t=>!t.titleIcon&&!t.isCjkNotification),Vn`<span part="title" slot="heading">${t=>t.titleText}</span>`)}
+
+                        ${ja((t=>!t.titleIcon&&t.isCjkNotification),Vn`
+                            <span part="title" slot="heading" class="cjk-title">${t=>t.titleText}
+                                ${ja((t=>t.countNumber>0),Vn`<span class="cjk-title-number" style="background-image: url(${t=>t.cjkSectionNumberIcon})">
+                                        ${t=>t.countNumber}
+                                    </span>`)}
+                            </span>
+                            `)}
+
+                        ${ja((t=>t.titleIcon&&!t.aiSummryIndicator),Vn`
+                            <span part="title" class="headerIconContainer" slot="heading">
+                                <span class="headerTextIcon">
+                                    <span>${t=>t.titleText}</span>
+                                    <span class="headerIcon">
+                                        <img src="${t=>t.titleIcon}"></img>
+                                    </span>
+                                </span>
+                            </span>
+                            `)}
+
+                        ${ja((t=>t.titleIcon&&t.aiSummryIndicator),Vn`
+                            <span part="title" class="headerIconContainer" slot="heading">
+                                <span class="headerTextIcon">
+                                    <span>${t=>t.titleText}</span>
+                                    <span class="headerIcon">
+                                        <img src="${t=>t.titleIcon}"></img>
+                                    </span>
+                                </span>
+                                <span class="headerAiSummaryText">${t=>t.aiSummryIndicator}</span>
+                            </span>
+                            `)}
+
+                        <slot></slot>
+                        ${ja((t=>Jr("action",t.childElements)&&!t.seeMoreSeparate),Vn`
+                                <div class="action" part="action">
+                                    <slot name="action"></slot>
+                                </div>
+                            `)}
+                        <style>
+                            fluent-accordion-item::part(button) {
+                                padding: ${t=>t.isAiHeading?"0px 4px 0px calc(var(--design-unit) * 5 * 1px)":"0 calc(var(--design-unit) * 5 * 1px)"};
+                                margin: calc(var(--design-unit) * 3 * 1px) 0;
+                                display: block;
+                                border: 1px solid #000000 rgba(255, 0, 0, .04);
+                                box-sizing: border-box;
+                            }
+                            fluent-accordion-item::part(icon) {
+                                margin-right: calc(var(--design-unit) * 5 * 1px);
+                            }
+                        </style>
+                    </fluent-accordion-item>
+                    ${ja((t=>Jr("action",t.childElements)&&t.seeMoreSeparate),Vn`
+                            <div class="action" part="action">
+                                <slot name="action"></slot>
+                            </div>
+                        `)}
+                    ${ja((t=>t.hasSectionEndContent),Vn`
+                            <style>
+                                fluent-accordion-item[expanded] ~ .section-end-content {
+                                    display: block;
+                                }
+                                .section-end-content {
+                                    display: none;
+                                    text-align: left;
+                                    padding: 0 ${t=>t.isHeader?"":"calc(var(--design-unit) * 5 * 1px)"};
+                                }
+                            </style>
+                            <div class="section-end-content" part="section-end-content">
+                                <slot name="section-end-content"></slot>
+                            </div>
+                        `)}
+                </fluent-accordion>
+            `)}
+        ${ja((t=>!t.accordion&&!t.isSingleScroll),Vn`
+                <style>
+                    .heading {
+                        padding: 0 calc(var(--design-unit) * 5 * 1px);
+                        margin: 0px;
+                        display: flex;
+                        height: 50px;
+                        box-sizing: border-box;
+                        align-items: center;
+                        white-space: pre;
+                    }
+                    .headerContainer {
+                        display: flex;
+                    }
+                    .headerIcon {
+                        position: relative;
+                    }
+                    .headerIcon img {
+                        padding-top: 2px;
+                        position: absolute;
+                        top: 0;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        margin: auto;
+                        height: 30px;
+                        width: 30px;
+                    }
+                </style>
+                <div class="control" part="control">
+                    <div class="headerContainer">
+                    ${ja((t=>!t.hideTitle),Vn`<span
+                        class="heading"
+                        part="title"
+                        slot="heading"
+                        role="heading"
+                        style="${t=>t.titleIcon?"padding-right: 3px!important":""}"
+                        aria-level="${t=>t.titleLevel}"
+                        title="${t=>t.truncateOverflowedHeader?t.titleText:""}"
+                        >${t=>t.titleText}</span>`)}
+                    ${ja((t=>t.titleIcon),Vn`<div class="headerIcon"><img src="${t=>t.titleIcon}">
+                        </img></div>`)}
+                    </div>
+                <slot></slot>
+                ${ja((t=>Jr("action",t.childElements)),Vn`
+                        <div class="action" part="action">
+                            <slot name="action"></slot>
+                        </div>
+                    `)}
+                </div>
+            `)}
+        ${ja((t=>t.isSingleScroll),Vn`
+                <style>
+                    .heading {
+                        padding: 0 calc(var(--design-unit) * 5 * 1px);
+                        margin: 0px;
+                        display: flex;
+                        height: 50px;
+                        box-sizing: border-box;
+                        align-items: center;
+                        white-space: pre;
+                    }
+                    .headerContainer {
+                        display: flex;
+                    }
+                    .headerIcon {
+                        position: relative;
+                    }
+                    .headerIcon img {
+                        padding-top: 2px;
+                        position: absolute;
+                        top: 0;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        margin: auto;
+                        height: 30px;
+                        width: 30px;
+                    }
+                    .region {
+                        position: relative;
+                    }
+                </style>
+                ${ja((t=>t.isBlock),Vn`<style>
+                    .region {
+                        margin: 0 20px 20px 20px;
+                        background-color: var(--fill-color);
+                        box-sizing: border-box;
+                        border-radius: 8px;
+                    }
+                    .action {
+                        margin-inline-start: 0px;
+                        height: auto;
+                    }
+                    @media (prefers-color-scheme: dark) {
+                        .region {
+                            background-color: #424242;
+                        }
+                    }
+                    </style>`)}
+                ${ja((t=>t.hasPadding),Vn`<style>
+                        .region {
+                            padding: 10px!important;
+                        }
+                    </style>`)}
+
+                <div class="control ${t=>t.isCjk?"cjk-region-single-pane":""}" part="control">
+                    <div class="headerContainer">
+                    ${ja((t=>!t.hideTitle),Vn`<span
+                        class="heading"
+                        part="title"
+                        slot="heading"
+                        role="heading"
+                        style="${t=>t.titleIcon?"padding-right: 3px!important":""}"
+                        aria-level="${t=>t.titleLevel}"
+                        title="${t=>t.truncateOverflowedHeader?t.titleText:""}"
+                        >${t=>t.titleText}</span>`)}
+                    ${ja((t=>t.titleIcon),Vn`<div class="headerIcon"><img src="${t=>t.titleIcon}">
+                        </img></div>`)}
+                    </div>
+                <div class="region">
+                    <slot></slot>
+                </div>
+                ${ja((t=>Jr("action",t.childElements)),Vn`
+                        <div class="action" part="action">
+                            <slot name="action"></slot>
+                        </div>
+                    `)}
+                </div>
+            `)}
+        ${ja((t=>t.expanded&&t.isShadow),Vn`
+            <style>
+                fluent-accordion-item::part(region) {
+                    box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14) !important;
+                }
+            </style>
+        `)}
+        ${ja((t=>t.truncateOverflowedHeader),Vn`
+            <style>
+                .headerContainer {
+                    align-items: center;
+                    height: 50px;
+                }
+                .heading {
+                    display: block;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    height: unset;
+                }
+            </style>
+        `)}
+    </template>
+`});class tl extends Ki{constructor(){super(...arguments),this.infiniteProductFeedsData=[],this.paginationThreshold=2e3,this.intersectionObserverCallback=t=>{!t||t.length<1||t.find((t=>t.isIntersecting))&&this.paginate()}}disconnectedCallback(){super.disconnectedCallback(),this.intersectionObserver&&this.intersectionObserver.disconnect()}infiniteProductFeedsDataChanged(t,e){e&&0!==e.length||(this.infiniteProductFeedsData=[{}])}setupPagination(t,e){this.getNextFeed=t,this.requestParamsList=e,this.intersectionObserver=new IntersectionObserver(this.intersectionObserverCallback,{}),this.intersectionObserver.observe(this.feedBottom)}paginate(){return ln(this,void 0,void 0,(function*(){this.getNextFeed&&this.requestParamsList&&this.requestParamsList.length>0&&(this.infiniteProductFeedsData.push({dataFetchOnVisibleCallback:this.getNextFeed.bind(this,this.requestParamsList.shift())}),requestAnimationFrame((()=>{this.feedBottom.getBoundingClientRect().top<this.paginationThreshold&&this.paginate()})))}))}}rn([ai.LO],tl.prototype,"infiniteProductFeedsData",void 0),rn([ai.LO],tl.prototype,"navigateToTitleDestination",void 0),rn([ai.LO],tl.prototype,"navigateToDestination",void 0),rn([ai.LO],tl.prototype,"navigateToAdSlugDestination",void 0),rn([ai.LO],tl.prototype,"handleClickPingUrl",void 0),rn([ai.LO],tl.prototype,"logShowMoreButtonClicked",void 0),rn([ai.LO],tl.prototype,"navigateToAdDestination",void 0),rn([ai.LO],tl.prototype,"logShowMoreAdButtonClicked",void 0),rn([mn.Lj],tl.prototype,"productsToShow",void 0),rn([mn.Lj],tl.prototype,"showMoreButtonText",void 0),rn([mn.Lj],tl.prototype,"seeAllButtonText",void 0),rn([mn.Lj],tl.prototype,"adSlugText",void 0),rn([mn.Lj],tl.prototype,"adSlugPolicyText",void 0),rn([(0,mn.Lj)({attribute:"include-separator",mode:"boolean"})],tl.prototype,"includeSeparator",void 0),rn([(0,mn.Lj)({attribute:"use-clickable-titles",mode:"boolean"})],tl.prototype,"useClickableTitles",void 0),rn([(0,mn.Lj)({attribute:"use-show-more-clickout",mode:"boolean"})],tl.prototype,"useShowMoreClickout",void 0),rn([(0,mn.Lj)({attribute:"use-two-click-show-more-clickout",mode:"boolean"})],tl.prototype,"useTwoClickShowMoreClickout",void 0);const el=hn`
+.feed-bottom {
+    height: 1000px;
+    width: 100%;
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    visibility: hidden;
+}
+`;function il(t,e,i){return{index:t,removed:e,addedCount:i}}const nl=0,ol=1,al=2,sl=3;function rl(t,e,i,n,o,a){let s=0,r=0;const l=Math.min(i-e,a-o);if(0===e&&0===o&&(s=function(t,e,i){for(let n=0;n<i;++n)if(t[n]!==e[n])return n;return i}(t,n,l)),i===t.length&&a===n.length&&(r=function(t,e,i){let n=t.length,o=e.length,a=0;for(;a<i&&t[--n]===e[--o];)a++;return a}(t,n,l-s)),o+=s,a-=r,(i-=r)-(e+=s)==0&&a-o==0)return ri.ow;if(e===i){const t=il(e,[],0);for(;o<a;)t.removed.push(n[o++]);return[t]}if(o===a)return[il(e,[],i-e)];const c=function(t){let e=t.length-1,i=t[0].length-1,n=t[e][i];const o=[];for(;e>0||i>0;){if(0===e){o.push(al),i--;continue}if(0===i){o.push(sl),e--;continue}const a=t[e-1][i-1],s=t[e-1][i],r=t[e][i-1];let l;l=s<r?s<a?s:a:r<a?r:a,l===a?(a===n?o.push(nl):(o.push(ol),n=a),e--,i--):l===s?(o.push(sl),e--,n=s):(o.push(al),i--,n=r)}return o.reverse(),o}(function(t,e,i,n,o,a){const s=a-o+1,r=i-e+1,l=new Array(s);let c,d;for(let t=0;t<s;++t)l[t]=new Array(r),l[t][0]=t;for(let t=0;t<r;++t)l[0][t]=t;for(let i=1;i<s;++i)for(let a=1;a<r;++a)t[e+a-1]===n[o+i-1]?l[i][a]=l[i-1][a-1]:(c=l[i-1][a]+1,d=l[i][a-1]+1,l[i][a]=c<d?c:d);return l}(t,e,i,n,o,a)),d=[];let u,h=e,p=o;for(let t=0;t<c.length;++t)switch(c[t]){case nl:void 0!==u&&(d.push(u),u=void 0),h++,p++;break;case ol:void 0===u&&(u=il(h,[],0)),u.addedCount++,h++,u.removed.push(n[p]),p++;break;case al:void 0===u&&(u=il(h,[],0)),u.addedCount++,h++;break;case sl:void 0===u&&(u=il(h,[],0)),u.removed.push(n[p]),p++}return void 0!==u&&d.push(u),d}const ll=Array.prototype.push;function cl(t,e,i,n){const o=il(e,i,n);let a=!1,s=0;for(let e=0;e<t.length;e++){const i=t[e];if(i.index+=s,a)continue;const n=(r=o.index,l=o.index+o.removed.length,c=i.index,d=i.index+i.addedCount,l<c||d<r?-1:l===c||d===r?0:r<c?l<d?l-c:d-c:d<l?d-r:l-r);if(n>=0){t.splice(e,1),e--,s-=i.addedCount-i.removed.length,o.addedCount+=i.addedCount-n;const r=o.removed.length+i.removed.length-n;if(o.addedCount||r){let t=i.removed;if(o.index<i.index){const e=o.removed.slice(0,i.index-o.index);ll.apply(e,t),t=e}if(o.index+o.removed.length>i.index+i.addedCount){const e=o.removed.slice(i.index+i.addedCount-o.index);ll.apply(t,e)}o.removed=t,i.index<o.index&&(o.index=i.index)}else a=!0}else if(o.index<i.index){a=!0,t.splice(e,0,o),e++;const n=o.addedCount-o.removed.length;i.index+=n,s+=n}}var r,l,c,d;a||t.push(o)}var dl=r(55208);let ul=!1;function hl(t,e){let i=t.index;const n=e.length;return i>n?i=n-t.addedCount:i<0&&(i=n+t.removed.length+i-t.addedCount),i<0&&(i=0),t.index=i,t}class pl extends dl.q{constructor(t){super(t),this.oldCollection=void 0,this.splices=void 0,this.needsQueue=!0,this.call=this.flush,Reflect.defineProperty(t,"$fastController",{value:this,enumerable:!1})}subscribe(t){this.flush(),super.subscribe(t)}addSplice(t){void 0===this.splices?this.splices=[t]:this.splices.push(t),this.needsQueue&&(this.needsQueue=!1,fn.SO.queueUpdate(this))}reset(t){this.oldCollection=t,this.needsQueue&&(this.needsQueue=!1,fn.SO.queueUpdate(this))}flush(){const t=this.splices,e=this.oldCollection;if(void 0===t&&void 0===e)return;this.needsQueue=!0,this.splices=void 0,this.oldCollection=void 0;const i=void 0===e?function(t,e){let i=[];const n=function(t){const e=[];for(let i=0,n=t.length;i<n;i++){const n=t[i];cl(e,n.index,n.removed,n.addedCount)}return e}(e);for(let e=0,o=n.length;e<o;++e){const o=n[e];1!==o.addedCount||1!==o.removed.length?i=i.concat(rl(t,o.index,o.index+o.addedCount,o.removed,0,o.removed.length)):o.removed[0]!==t[o.index]&&i.push(o)}return i}(this.source,t):rl(this.source,0,this.source.length,e,0,e.length);this.notify(i)}}const gl=Object.freeze({positioning:!1,recycle:!0});function ml(t,e,i,n){t.bind(e[i],n)}function fl(t,e,i,n){const o=Object.create(n);o.index=i,o.length=e.length,t.bind(e[i],o)}class Cl{constructor(t,e,i,n,o,a){this.location=t,this.itemsBinding=e,this.templateBinding=n,this.options=a,this.source=null,this.views=[],this.items=null,this.itemsObserver=null,this.originalContext=void 0,this.childContext=void 0,this.bindView=ml,this.itemsBindingObserver=ai.y$.binding(e,this,i),this.templateBindingObserver=ai.y$.binding(n,this,o),a.positioning&&(this.bindView=fl)}bind(t,e){this.source=t,this.originalContext=e,this.childContext=Object.create(e),this.childContext.parent=t,this.childContext.parentContext=this.originalContext,this.items=this.itemsBindingObserver.observe(t,this.originalContext),this.template=this.templateBindingObserver.observe(t,this.originalContext),this.observeItems(!0),this.refreshAllViews()}unbind(){this.source=null,this.items=null,null!==this.itemsObserver&&this.itemsObserver.unsubscribe(this),this.unbindAllViews(),this.itemsBindingObserver.disconnect(),this.templateBindingObserver.disconnect()}handleChange(t,e){t===this.itemsBinding?(this.items=this.itemsBindingObserver.observe(this.source,this.originalContext),this.observeItems(),this.refreshAllViews()):t===this.templateBinding?(this.template=this.templateBindingObserver.observe(this.source,this.originalContext),this.refreshAllViews(!0)):this.updateViews(e)}observeItems(t=!1){if(!this.items)return void(this.items=ri.ow);const e=this.itemsObserver,i=this.itemsObserver=ai.y$.getNotifier(this.items),n=e!==i;n&&null!==e&&e.unsubscribe(this),(n||t)&&i.subscribe(this)}updateViews(t){const e=this.childContext,i=this.views,n=this.bindView,o=this.items,a=this.template,s=this.options.recycle,r=[];let l=0,c=0;for(let d=0,u=t.length;d<u;++d){const u=t[d],h=u.removed;let p=0,g=u.index;const m=g+u.addedCount,f=i.splice(u.index,h.length),C=c=r.length+f.length;for(;g<m;++g){const t=i[g],d=t?t.firstChild:this.location;let u;s&&c>0?(p<=C&&f.length>0?(u=f[p],p++):(u=r[l],l++),c--):u=a.create(),i.splice(g,0,u),n(u,o,g,e),u.insertBefore(d)}f[p]&&r.push(...f.slice(p))}for(let t=l,e=r.length;t<e;++t)r[t].dispose();if(this.options.positioning)for(let t=0,e=i.length;t<e;++t){const n=i[t].context;n.length=e,n.index=t}}refreshAllViews(t=!1){const e=this.items,i=this.childContext,n=this.template,o=this.location,a=this.bindView;let s=e.length,r=this.views,l=r.length;if(0!==s&&!t&&this.options.recycle||(Bn.disposeContiguousBatch(r),l=0),0===l){this.views=r=new Array(s);for(let t=0;t<s;++t){const s=n.create();a(s,e,t,i),r[t]=s,s.insertBefore(o)}}else{let t=0;for(;t<s;++t)if(t<l)a(r[t],e,t,i);else{const s=n.create();a(s,e,t,i),r.push(s),s.insertBefore(o)}const c=r.splice(t,l-t);for(t=0,s=c.length;t<s;++t)c[t].dispose()}}unbindAllViews(){const t=this.views;for(let e=0,i=t.length;e<i;++e)t[e].unbind()}}class Sl extends Cn{constructor(t,e,i){super(),this.itemsBinding=t,this.templateBinding=e,this.options=i,this.createPlaceholder=fn.SO.createBlockPlaceholder,function(){if(ul)return;ul=!0,ai.y$.setArrayObserverFactory((t=>new pl(t)));const t=Array.prototype;if(t.$fastPatch)return;Reflect.defineProperty(t,"$fastPatch",{value:1,enumerable:!1});const e=t.pop,i=t.push,n=t.reverse,o=t.shift,a=t.sort,s=t.splice,r=t.unshift;t.pop=function(){const t=this.length>0,i=e.apply(this,arguments),n=this.$fastController;return void 0!==n&&t&&n.addSplice(il(this.length,[i],0)),i},t.push=function(){const t=i.apply(this,arguments),e=this.$fastController;return void 0!==e&&e.addSplice(hl(il(this.length-arguments.length,[],arguments.length),this)),t},t.reverse=function(){let t;const e=this.$fastController;void 0!==e&&(e.flush(),t=this.slice());const i=n.apply(this,arguments);return void 0!==e&&e.reset(t),i},t.shift=function(){const t=this.length>0,e=o.apply(this,arguments),i=this.$fastController;return void 0!==i&&t&&i.addSplice(il(0,[e],0)),e},t.sort=function(){let t;const e=this.$fastController;void 0!==e&&(e.flush(),t=this.slice());const i=a.apply(this,arguments);return void 0!==e&&e.reset(t),i},t.splice=function(){const t=s.apply(this,arguments),e=this.$fastController;return void 0!==e&&e.addSplice(hl(il(+arguments[0],t,arguments.length>2?arguments.length-2:0),this)),t},t.unshift=function(){const t=r.apply(this,arguments),e=this.$fastController;return void 0!==e&&e.addSplice(hl(il(0,[],arguments.length),this)),t}}(),this.isItemsBindingVolatile=ai.y$.isVolatileBinding(t),this.isTemplateBindingVolatile=ai.y$.isVolatileBinding(e)}createBehavior(t){return new Cl(t,this.itemsBinding,this.isItemsBindingVolatile,this.templateBinding,this.isTemplateBindingVolatile,this.options)}}function yl(t,e,i=gl){return new Sl(t,"function"==typeof e?e:()=>e,Object.assign(Object.assign({},gl),i))}function vl(t,e){if(!t)return;const i=e.filter((t=>!!t));i?.length&&fetch(`${t}&tids=${i.join(",")}`)}const bl=tl.compose({baseName:"infinite-product-feeds",shadowOptions:{delegatesFocus:!0},styles:el,template:(t,e)=>Vn`
+    <template>
+        <div class="infinite-product-feeds-container">
+            ${ja((t=>{var e;return(null===(e=t.infiniteProductFeedsData)||void 0===e?void 0:e.length)>0}),Vn`
+                <div class="infinite-product-feeds">
+                    ${yl((t=>t.infiniteProductFeedsData),Vn`
+                        <msft-product-feed
+                            class="product-feed"
+                            adSlugText="${(t,e)=>e.parent.adSlugText}"
+                            adSlugPolicyText="${(t,e)=>e.parent.adSlugPolicyText}"
+                            visibilityFeedbackUrl="${t=>t.visibilityFeedbackUrl}"
+                            include-separator="${(t,e)=>e.parent.includeSeparator}"
+                            use-clickable-titles="${(t,e)=>e.parent.useClickableTitles}"
+                            use-show-more-clickout="${(t,e)=>e.parent.useShowMoreClickout}"
+                            use-two-click-show-more-clickout="${(t,e)=>e.parent.useTwoClickShowMoreClickout}"
+                            include-ad-slug="${t=>t.includeAdSlug}"
+                            showMoreButtonText="${(t,e)=>e.parent.showMoreButtonText}"
+                            seeAllButtonText="${(t,e)=>e.parent.seeAllButtonText}"
+                            :shoppingEntities="${t=>t.shoppingEntities}"
+                            :titleText="${t=>t.titleText}"
+                            :clickoutUrl="${t=>t.clickoutUrl}"
+                            :productsToShow="${(t,e)=>e.parent.productsToShow}"
+                            :dataFetchOnVisibleCallback="${t=>t.dataFetchOnVisibleCallback}"
+                            :navigateToAdSlugDestination="${(t,e)=>e.parent.navigateToAdSlugDestination}"
+                            :navigateToDestination="${(t,e)=>t.includeAdSlug?e.parent.navigateToAdDestination:e.parent.navigateToDestination}"
+                            :navigateToTitleDestination="${(t,e)=>e.parent.navigateToTitleDestination}"
+                            :handleClickPingUrl="${(t,e)=>e.parent.handleClickPingUrl}"
+                            :logShowMoreButtonClicked="${(t,e)=>t.includeAdSlug?e.parent.logShowMoreAdButtonClicked:e.parent.logShowMoreButtonClicked}"
+                            :sendAdVisibilityFeedback="${(t,e)=>vl.bind(null,t.visibilityFeedbackUrl)}">
+                        </msft-product-feed>
+                    `)}
+                </div>`)}
+            <div class="feed-bottom" ${yo("feedBottom")}></div>
+        </div>
+    </template>
+`});class Tl extends Ki{constructor(){super(...arguments),this.messageVisible=!1,this.setItems=()=>{for(const t of this.slottedFeedbackItems)t.addEventListener("selected-change",this.handleItemSelected),t.addEventListener("menu-changed",this.handleMenuChanged);this.currentSelected=this.slottedFeedbackItems[0]},this.resetItems=()=>{this.messageVisible=!1;for(const t of this.slottedFeedbackItems)t.removeEventListener("selected-change",this.handleItemSelected),t.removeEventListener("menu-changed",this.handleMenuChanged)},this.handleItemSelected=t=>{const e=t.target;e!==this.currentSelected&&(this.currentSelected.selected=!1,this.currentSelected.menuVisible=!1,this.messageVisible=!1),this.handleSelected(e)},this.handleMenuChanged=t=>{const e=t.target;this.hideMessage(e)}}messageVisibleChanged(){this.$emit("message-visibility")}slottedFeedbackItemsChanged(){this.$fastController.isConnected&&this.setItems()}disconnectedCallback(){super.disconnectedCallback(),this.menuTimer&&clearTimeout(this.menuTimer),this.resetItems()}handleMenuTimer(t){this.menuTimer&&(t.toggleMenu(!1),this.messageVisible=!1,clearTimeout(this.menuTimer))}handleSelected(t){this.currentSelected=t,t.selected=!t.selected,t.selected?t.toggleMenu(!0):(t.toggleMenu(!1),this.menuTimer&&(this.messageVisible=!1,clearTimeout(this.menuTimer))),this.hideMessage(t)}hideMessage(t){this.calloutDuration&&t.menuVisible&&t.showMessage&&(this.messageVisible=!0,this.menuTimer=setTimeout((()=>{this.handleMenuTimer(t)}),this.calloutDuration))}}var xl;rn([(0,mn.Lj)({attribute:"callout-duration"})],Tl.prototype,"calloutDuration",void 0),rn([ai.LO],Tl.prototype,"messageVisible",void 0),rn([ai.LO],Tl.prototype,"slottedFeedbackItems",void 0),function(t){t.top="top",t.bottom="bottom"}(xl||(xl={}));class Al extends Ki{constructor(){super(...arguments),this.selected=!1,this.flyoutVerticalPosition=xl.bottom,this.menuVisible=!1,this.slottedMenu=[],this.showMessage=!1,this.handleClick=t=>{this.handleSelected(t)},this.handleMenuKeydown=t=>{"Escape"===t.key&&(this.toggleMenu(!1),document.activeElement!==this&&this.anchorElement.focus())},this.toggleMenu=t=>{this.menuVisible=t,this.showMessage=null===this.querySelector('[role="menu"]'),this.$emit("menu-toggled"),fn.SO.queueUpdate(this.setRegionProps)},this.menuItemChange=()=>{this.showMessage=!0,this.$emit("menu-changed"),document.activeElement!==this&&this.anchorElement&&this.anchorElement.focus()},this.setRegionProps=()=>{this.menuVisible&&this.regionElement&&(this.regionElement.anchorElement=this.anchorElement)}}handleRegionLoaded(t){fn.SO.queueUpdate((()=>{if(this.menuVisible&&this.slottedMenu.length>0&&this.slottedMenu[0]instanceof Za){const t=this.slottedMenu[0];fn.SO.queueUpdate((()=>t.focus()))}}))}connectedCallback(){super.connectedCallback(),fn.SO.queueUpdate(this.setRegionProps),fn.SO.queueUpdate((()=>{this.showMessage=null===this.querySelector('[role="menu"]')})),fn.SO.queueUpdate((()=>{var t,e,i;const n=null===(i=null===(e=null===(t=this.shadowRoot)||void 0===t?void 0:t.querySelector("fluent-button"))||void 0===e?void 0:e.shadowRoot)||void 0===i?void 0:i.querySelector("button.control");n&&(n.style.backgroundColor="unset")}))}disconnectedCallback(){super.disconnectedCallback();const t=this.slottedMenu[0];t&&(t.childNodes.forEach((t=>{t.addEventListener("change",this.menuItemChange)})),t.removeEventListener("keydown",this.handleMenuKeydown))}handleSelected(t){this.$emit("selected-change",t)}}rn([(0,mn.Lj)({mode:"boolean"})],Al.prototype,"selected",void 0),rn([(0,mn.Lj)({attribute:"flyout-vertical-position",mode:"fromView"})],Al.prototype,"flyoutVerticalPosition",void 0),rn([(0,mn.Lj)({attribute:"aria-label",mode:"fromView"})],Al.prototype,"ariaLabel",void 0),rn([ai.LO],Al.prototype,"menuVisible",void 0),rn([ai.LO],Al.prototype,"slottedMenu",void 0),rn([ai.LO],Al.prototype,"showMessage",void 0);const El=Tl.compose({baseName:"micro-feedback",styles:(t,e)=>hn`
+        ${jn("inline-grid")} :host {
+            grid-auto-flow: column;
+            grid-column-gap: 4px;
+        }
+    `,template:(t,e)=>Vn`
+        <slot
+            ${Oo({filter:Po(),property:"slottedFeedbackItems"})}
+        ></slot>
+    `}),Pl=Al.compose({baseName:"micro-feedback-item",styles:(t,e)=>hn`
+        ${jn("grid")} :host {
+        }
+
+        fluent-anchored-region {
+            z-index: 1;
+        }
+
+        fluent-button::part(content) {
+            display: flex;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: flex;
+        }
+    `,template:(t,e)=>Vn`
+        <template>
+            <${t.tagFor(da)?t.tagFor(da):"fluent-button"}
+                ${yo("anchorElement")}
+                appearance="stealth"
+                class="button"
+                part="button"
+                aria-label="${t=>t.ariaLabel}"
+                aria-pressed="${t=>t.selected}"
+                @click="${(t,e)=>t.handleClick(e.event)}"
+            >
+                <span name="unselected-glyph" class="unselected-glyph ${t=>t.selected?"hidden":"visible"}">
+                    <slot name="unselected-glyph">${e.unselectedGlyph||""}</slot>
+                </span>
+                <span name="selected-glyph" class="selected-glyph ${t=>t.selected?"visible":"hidden"}">
+                    <slot name="selected-glyph">${e.selectedGlyph||""}</slot>
+                </span>
+                <slot></slot>
+            </${t.tagFor(da)?t.tagFor(da):"fluent-button"}>
+            ${ja((t=>t.menuVisible),Vn`
+                <${t.tagFor(Xa)}
+                    ${yo("regionElement")}
+                    class="flyout"
+                    part="flyout"
+                    vertical-positioning-mode="locktodefault"
+                    vertical-default-position="${t=>t.flyoutVerticalPosition}"
+                    vertical-scaling="content"
+                    horizontal-positioning-mode="locktodefault"
+                    horizontal-scaling="content"
+                    horizontal-inset="true"
+                    auto-update-mode="auto"
+                    @loaded="${(t,e)=>t.handleRegionLoaded(e.event)}"
+                >
+                    ${ja((t=>!t.showMessage),Vn`<slot
+                            name="menu"
+                            ${Oo({filter:Po('[role="menu"]'),property:"slottedMenu"})}
+                        ></slot>`)}
+                    ${ja((t=>t.showMessage),Vn`<slot name="feedback-message"></slot>`)}
+                </${t.tagFor(Xa)}>`)}
+        </template>
+    `});class Il extends Ki{handleSeeMoreItemsButtonClick(){this.openPaneSeeMoreOffers&&this.openPaneSeeMoreOffers()}}rn([mn.Lj],Il.prototype,"title",void 0),rn([mn.Lj],Il.prototype,"seeAllOffersText",void 0),rn([ai.LO],Il.prototype,"openPaneSeeMoreOffers",void 0);const Dl=hn`
+    :host {
+        width: 100%;
+        font-weight: 600;
+        letter-spacing: 0em;
+    }
+
+    .multiPcWrapper {
+        text-align: center;
+    }
+
+    .multiPcWrapper h2 {
+        margin: 0;
+        font-family: Segoe UI;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        letter-spacing: 0em;
+        text-align: center;
+    }
+
+    .see-more-offers-button {
+        width: 100%;
+        radius: 4px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+`.withBehaviors(zn(hn`
+        :host {
+            forced-color-adjust: auto;
+        }
+    `)),Ol=Il.compose({baseName:"multi-price-comparison",shadowOptions:{delegatesFocus:!0},styles:Dl,template:(t,e)=>Vn`
+    <template>
+        <div class="multiPcWrapper">
+            <h2>${t=>t.title}</h2>
+            <slot name="tile1"></slot>
+            <slot name="tile2"></slot>
+            <fluent-button aria-label="${t=>t.seeAllOffersText}" class="see-more-offers-button" appearance="accent" @click="${t=>t.handleSeeMoreItemsButtonClick()}">
+                ${t=>t.seeAllOffersText}
+            </fluent-button>
+        </div>
+    </template>
+`});class kl extends Ki{handleVisitItemButtonClick(){this.navigateToDestination&&this.navigateToDestination()}handleSeeMoreItemsButtonClick(){this.openPaneSeeMoreOffers&&this.openPaneSeeMoreOffers()}isBuyDirect(){return"Buy with Microsoft"===this.RetailerName}}rn([ai.LO],kl.prototype,"navigateToDestination",void 0),rn([ai.LO],kl.prototype,"ImageElement",void 0),rn([ai.LO],kl.prototype,"openPaneSeeMoreOffers",void 0),rn([mn.Lj],kl.prototype,"VisitItemButtonText",void 0),rn([mn.Lj],kl.prototype,"TitleText",void 0),rn([mn.Lj],kl.prototype,"Savings",void 0),rn([mn.Lj],kl.prototype,"Price",void 0),rn([mn.Lj],kl.prototype,"RetailerName",void 0),rn([mn.Lj],kl.prototype,"ProductImageUrl",void 0),rn([mn.Lj],kl.prototype,"ProductTitle",void 0),rn([mn.Lj],kl.prototype,"ProductUrl",void 0),rn([mn.Lj],kl.prototype,"FavIconImageUrl",void 0),rn([mn.Lj],kl.prototype,"enableAdSlug",void 0),rn([mn.Lj],kl.prototype,"isOutOfStock",void 0),rn([mn.Lj],kl.prototype,"adSlugSrc",void 0),rn([mn.Lj],kl.prototype,"adSlugAriaLabel",void 0),rn([mn.Lj],kl.prototype,"enableSeeMoreOffers",void 0),rn([mn.Lj],kl.prototype,"seeMoreOffersText",void 0),rn([mn.Lj],kl.prototype,"IsCashback",void 0),rn([mn.Lj],kl.prototype,"CashbackStr",void 0),rn([mn.Lj],kl.prototype,"CompetingPriceInImage",void 0);const wl=hn`
+  :host {
+    width: 100%;
+    font-weight: 600;
+    letter-spacing: 0em;
+  }
+
+  .notification-header {
+    text-align: center;
+  }
+
+  .divProductImageContainer {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0000000A;
+  }
+
+  .divCompetingPrice {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    padding: 4px;
+    color: #000000
+  }
+
+  .divProductImage {
+    border-radius: inherit;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .notification-header-wrapper {
+    text-decoration: none;
+  }
+
+  .notification-header-button {
+    width: 100%;
+    radius: 4px;
+    margin-top: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .see-more-offers-button {
+    margin: auto;
+    padding-top: 8px;
+    font-weight: 600;
+  }
+
+  .buyDirectIcon {
+    max-width: 16px;
+  }
+
+  .notificationAdSlug {
+    margin-left: 8px;
+    width: 22px;
+    height: 14px;
+  }
+
+  .cashbackLeft {
+    float: left;
+  }
+  .cashbackRight {
+    float: left;
+  }
+  .cashbackValue {
+    background: #0078D4;
+    height: 20px;
+    font-size: 20px;
+    color: #fff;
+    float: left;
+    line-height: 20px;
+    font-size: 14px;
+  }
+`.withBehaviors(zn(hn`
+      :host {
+          forced-color-adjust: auto;
+      }
+  `)),Nl=Vn`<svg class="cashbackLeft" xmlns="http://www.w3.org/2000/svg" width="4.5" height="20" viewBox="0 0 4.5 30" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.0003 0H3.5C1.567 0 0 1.567 0 3.5V26.5C0 28.433 1.567 30 3.5 30H7.0003V0Z" fill="#0078D4"/>`,Rl=Vn`<svg class="cashbackRight" xmlns="http://www.w3.org/2000/svg" width="10" height="20" viewBox="0 0 15 30" fill="none"><path fill-rule="evenodd" clip-rule:"evenodd" d="M0,30h0.6c1,0,1.9-0.4,2.5-1.1L14,17.4c1.3-1.4,1.3-3.5,0-4.8L3.1,1.1C2.5,0.4,1.5,0,0.6,0H0V30z" fill="#0078D4"/>`,Ml=Vn`
+<msft-notification-header
+    isAd=${t=>t.enableAdSlug}
+    isOOSNotification=${t=>t.isOutOfStock}
+    hasCashback=${t=>t.IsCashback}
+    otherStockPrice="${t=>t.Price}"
+    title="${t=>t.TitleText}"
+    savings="${t=>t.Savings}"
+    retailer="${t=>t.RetailerName}">
+    ${ja((t=>t.isBuyDirect()),Vn`
+        <div aria-hidden=true class="buyDirectIcon" slot="icon">
+            ${Vn`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path fill="#1B5AD4" d="M2.5 2C2.22386 2 2 2.22386 2 2.5C2 2.77614 2.22386 3 2.5 3H2.7457C2.96894 3 3.16513 3.14799 3.22646 3.36264L4.81202 8.91208C4.996 9.55603 5.58458 10 6.2543 10H10.823C11.4363 10 11.9879 9.62657 12.2157 9.05709L13.69 5.37139C13.9527 4.71453 13.4689 4 12.7615 4H4.44858L4.18798 3.08792C4.004 2.44397 3.41542 2 2.7457 2H2.5ZM6.5 14C7.32843 14 8 13.3284 8 12.5C8 11.6716 7.32843 11 6.5 11C5.67157 11 5 11.6716 5 12.5C5 13.3284 5.67157 14 6.5 14ZM10.5 14C11.3284 14 12 13.3284 12 12.5C12 11.6716 11.3284 11 10.5 11C9.67157 11 9 11.6716 9 12.5C9 13.3284 9.67157 14 10.5 14Z"/>
+</svg>`}
+        </div>
+    `)}
+    ${ja((t=>!t.isBuyDirect()&&t.FavIconImageUrl),Vn`
+        <img aria-hidden=true slot="icon" src="${t=>t.FavIconImageUrl}"/>
+    `)}
+    <div class="divProductImageContainer" slot="image">
+        <img class="divProductImage" src="${t=>t.ProductImageUrl}" aria-label="${t=>t.ProductTitle}"/>
+        ${ja((t=>t.CompetingPriceInImage),Vn`
+            <div class="divCompetingPrice">${t=>t.CompetingPriceInImage}</div>
+        `)}
+    </div>
+    ${ja((t=>t.enableAdSlug),Vn`
+        <img class="notificationAdSlug" src="${t=>t.adSlugSrc}" slot="adslug" aria-label="${t=>t.adSlugAriaLabel}"/>
+    `)}
+    ${ja((t=>t.IsCashback&&t.CashbackStr),Vn`
+        <div slot="cbicon">
+            ${Nl}
+            <span class="cashbackValue">${t=>t.CashbackStr}</span>
+            ${Rl}
+        </div>
+    `)}
+</msft-notification-header>
+`,_l=kl.compose({baseName:"notification-competing-price-header",shadowOptions:{delegatesFocus:!0},styles:wl,template:(t,e)=>Vn`
+    <template>
+        <div class="notification-header">
+            <a
+                class="notification-header-wrapper"
+                @click="${(t,e)=>t.handleVisitItemButtonClick()}"
+                href="${t=>t.ProductUrl}"
+                aria-label="${t=>t.VisitItemButtonText}">
+                ${Ml}
+            </a>
+            <fluent-button aria-label="${t=>t.VisitItemButtonText}" class="notification-header-button" appearance="accent" @click="${t=>t.handleVisitItemButtonClick()}">
+                ${t=>t.VisitItemButtonText}
+            </fluent-button>
+            ${ja((t=>t.enableSeeMoreOffers),Vn`
+                <fluent-button aria-label="${t=>t.seeMoreOffersText}" class="see-more-offers-button" appearance="lightweight" @click="${t=>t.handleSeeMoreItemsButtonClick()}">
+                    ${t=>t.seeMoreOffersText}
+                </fluent-button>
+            `)}
+        </div>
+    </template>
+`});class Ll extends Ki{get iconAfterRetailer(){return this.v2Design||this.isOOSNotification&&!this.isAd}}rn([mn.Lj],Ll.prototype,"currentPrice",void 0),rn([mn.Lj],Ll.prototype,"oldPrice",void 0),rn([mn.Lj],Ll.prototype,"title",void 0),rn([mn.Lj],Ll.prototype,"savings",void 0),rn([mn.Lj],Ll.prototype,"retailer",void 0),rn([mn.Lj],Ll.prototype,"isAd",void 0),rn([mn.Lj],Ll.prototype,"hasArrow",void 0),rn([mn.Lj],Ll.prototype,"hasGraph",void 0),rn([mn.Lj],Ll.prototype,"hasCashback",void 0),rn([mn.Lj],Ll.prototype,"priceAfterCb",void 0),rn([mn.Lj],Ll.prototype,"priceHistoryType",void 0),rn([mn.Lj],Ll.prototype,"useSlotTitle",void 0),rn([mn.Lj],Ll.prototype,"isOOSNotification",void 0),rn([mn.Lj],Ll.prototype,"otherStockPrice",void 0),rn([mn.Lj],Ll.prototype,"isNewPHInsights",void 0),rn([mn.Lj],Ll.prototype,"productInsights",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Ll.prototype,"v2Design",void 0),rn([(0,mn.Lj)({mode:"boolean"})],Ll.prototype,"isAdditionalCashback",void 0),rn([ai.lk],Ll.prototype,"iconAfterRetailer",null);const Ul=hn`
+    :host {
+        --content-max-lines: 2;
+        outline: none;
+        font-family: ${Xn.SVJ};
+        font-size: ${Xn.sNp};
+        font-weight: 600;
+        line-height: ${Xn.vgC};
+        min-width: calc(${Uo} * 1px);
+        border-radius: calc(${Xn.rSr} * 1px);
+        box-sizing: border-box;
+        color: ${Xn.CHi};
+        fill: currentcolor;
+        cursor: pointer;
+        height: auto;
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 12px;
+    }
+    .control {
+        display: grid !important;
+        grid-template-columns: auto 78px;
+        justify-content: space-between;
+    }
+    .control.smallImage {
+        grid-template-columns: auto 60px;
+    }
+    .control.v2 {
+        grid-template-columns: auto 88px;
+    }
+    .lateralMargin {
+        width: calc(100% - 32px) !important;
+        margin: auto;
+    }
+    .divSavingsContent {
+        display: flex;
+        flex-direction: row;
+        margin-bottom: 2px;
+    }
+    .phTextArrow {
+        margin-top: 4px;
+    }
+    ::slotted([slot="arrow"]) {
+        margin-left: 8px;
+        margin-top: 20px;
+    }
+    .divAttribution {
+        display: grid;
+        grid-template-columns: auto minmax(0px, 1fr);
+    }
+    .divAttrWrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    .divTextContent {
+        display: flex;
+        flex-direction: column;
+        row-gap: 4px;
+    }
+    .divTextContent.spaced {
+        row-gap: unset;
+        justify-content: space-evenly;
+    }
+    .txtHeader {
+        font-size: 16px;
+        line-height: 22px;
+        font-weight: 600;
+        margin: 0px;
+    }
+    .txtHeader.oos {
+        color: var(--text-green-savings-color);
+        font-size: 20px;
+        line-height: 24px;
+    }
+    .txtSavings {
+        font-weight: 600;
+        line-height: 40px;
+        color: var(--text-green-savings-color);
+    }
+    .txtSavings.decrease {
+        color: var(--price-history-decrease-color);
+    }
+    .txtSavings.increase {
+        color: var(--price-history-increase-color);
+    }
+    .txtSavings.stable {
+        color: var(--price-history-stable-color);
+    }
+    .txtOlPrice {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        color: var(--neutral-foreground-hint);
+    }
+    .txtOlPrice.small {
+        font-weight: 400;
+        font-size: 12px;
+    }
+    .txtLight {
+        font-weight: 400;
+    }
+    .divPriceWrapper {
+        display: flex;
+        flex-direction: row;
+        column-gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        color: var(--text-green-savings-color);
+    }
+    .divInsightsWrapper {
+        border-radius: 4px;
+        border: 1px solid var(--stroke-neutral-1-rest, rgba(0, 0, 0, 0.18));
+        border: 1px solid var(--stroke-neutral-1-rest, color(display-p3 0 0 0 / 0.18));
+        background: var(--acrylic-light, rgba(255, 255, 255, 0.77));
+        background: var(--acrylic-light, color(display-p3 1 1 1 / 0.77));
+        display: flex;
+        padding: 6px 8px 6px 6px;
+        align-items: center;
+        gap: var(--corner-radius-control-regular, 4px);
+        width: fit-content;
+        height: auto;
+        margin: 10px 15px -2px;
+    }
+    .insightsText {
+        color: var(--foreground-neutral-2-rest, rgba(0, 0, 0, 0.74));
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 14px;
+    }
+    #insightsIcon {
+        display: flex;
+    }
+    .divPriceWrapper.oos {
+        color: var(--neutral-foreground-rest);
+    }
+    .txtCurrentPrice.decrease {
+        color: var(--price-history-decrease-color);
+    }
+    .txtCurrentPrice.increase {
+        color: var(--price-history-increase-color);
+    }
+    .txtCurrentPrice.stable {
+        color: var(--neutral-foreground-rest);
+    }
+    .cashbackPriceWrapper {
+        display: flex;
+        column-gap: 10px;
+        margin-bottom: 4px;
+    }
+    .txtRetailer.oos {
+        font-size: 20px;
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--neutral-foreground-rest);
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+`.withBehaviors(zn(hn`
+        :host {
+            forced-color-adjust: auto;
+        }
+    `)),Hl=Ll.compose({baseName:"notification-header",shadowOptions:{delegatesFocus:!0},styles:Ul,template:(t,e)=>Vn`
+    <template>
+        <div
+            class="divHeaderWrapper control lateralMargin ${t=>t.v2Design?" v2":""}${t=>t.isNewPHInsights?" smallImage":""}"
+            style="border-bottom: ${t=>t.hasGraph?"1px solid #F1F1F1":"none"};
+        padding-bottom: ${t=>t.hasGraph?"12px":"0px"};"
+            part="control"
+        >
+            <div class="divTextContent${t=>t.isNewPHInsights?" spaced":""}" part="divTextContent">
+                <slot name="slotTitle"></slot>
+                ${ja((t=>!t.useSlotTitle),Vn`
+                    <h2
+                        class="txtHeader ${t=>t.isOOSNotification?"oos":""}"
+                        title="${t=>t.title+(t.savings?" "+t.savings:"")}"
+                    >
+                        ${t=>t.title}
+                        <slot name="priceMatchTitle"></slot><br />
+                        <div class="divSavingsContent ${t=>t.hasArrow?"phTextArrow":""}">
+                            <span
+                                class="txtSavings ${t=>t.priceHistoryType?t.priceHistoryType:""}"
+                                style="font-size: ${t=>t.hasArrow?"40px":"32px"} "
+                                >${t=>t.savings}</span
+                            >
+                            ${ja((t=>t.hasArrow),Vn` <slot name="arrow"></slot>`)}
+                        </div>
+                    </h2>
+                `)}
+                ${ja((t=>t.currentPrice&&t.oldPrice),Vn`<div class="divPriceWrapper">
+                        <span
+                            class="txtCurrentPrice ${t=>t.priceHistoryType?t.priceHistoryType:""}"
+                            title="${t=>t.currentPrice}"
+                            
